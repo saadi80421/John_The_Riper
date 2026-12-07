@@ -1,0 +1,214 @@
+
+/* GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+header h1 span {
+    color: #00bfff;
+}
+
+header p {
+    color: #9ba9bd;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+/* ENCRYPTION CARD */
+
+.encryption-card {
+    width: 100%;
+    max-width: 550px;
+    background: #111c2e;
+    border: 1px solid #26364c;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.encryption-card h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #9ba9bd;
+    font-size: 14px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* FORM ELEMENTS */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #dce6f3;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #344761;
+    border-radius: 8px;
+    background: #0b1422;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #00bfff;
+}
+
+/* FILE UPLOAD */
+
+.upload-box {
+    position: relative;
+    border: 2px dashed #344761;
+    border-radius: 10px;
+    padding: 30px 15px;
+    text-align: center;
+    background: #0b1422;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: #00bfff;
+    background: #122239;
+}
+
+.upload-box input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.upload-icon {
+    font-size: 35px;
+}
+
+.upload-content p {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.upload-content small {
+    display: block;
+    margin-top: 8px;
+    color: #91a2b9;
+}
+
+/* BUTTONS */
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+button {
+    flex: 1;
+    padding: 14px 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.encrypt-btn {
+    background: #087fc0;
+    color: white;
+}
+
+.encrypt-btn:hover {
+    background: #079fe9;
+    transform: translateY(-2px);
+}
+
+.decrypt-btn {
+    background: #16834d;
+    color: white;
+}
+
+.decrypt-btn:hover {
+    background: #20a663;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #91a2b9;
+    line-height: 1.8;
+}
+
+footer small {
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 500px) {
+
+    .encryption-card {
+        padding: 23px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+}
