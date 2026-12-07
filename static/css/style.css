@@ -767,3 +767,22 @@ button {
 .main-footer span {
     font-size: 12px;
 }
+
+/* =================================
+   GLOBAL READABILITY IMPROVEMENT
+================================= */
+
+body {
+    zoom: 1.08;
+}
+
+/* Improve text clarity */
+p,
+label,
+input,
+select,
+textarea,
+button,
+a {
+    line-height: 1.7;
+}
