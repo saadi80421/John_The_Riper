@@ -1,0 +1,14 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+
+    <rect width="100" height="100" rx="22" fill="#081421"></rect>
+
+    <path d="M50 10 L80 27 V55
+             Q80 77 50 90
+             Q20 77 20 55 V27 Z" fill="#102b3b" stroke="#50d9d0" stroke-width="4"></path>
+
+    <path d="M35 35 H65 V45 H45 V52 H62 V62 H45 V75 H35 Z" fill="#50d9d0"></path>
+
+    <circle cx="69" cy="68" r="6" fill="#60a5fa"></circle>
+
+</svg>

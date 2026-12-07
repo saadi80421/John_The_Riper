@@ -6,88 +6,419 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>John_The_ripper | File Security</title>
+    <!-- Stylish browser tab title -->
+    <title>John The Ripper</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Browser favicon -->
+<link rel="icon" type="image/svg+xml"
+      href="{{ url_for('static', filename='images/favicon.svg') }}?v=2">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-    <div class="container">
+<div class="app-layout">
 
-        <header>
-            <h1>JOHN_<span>THE_RIPPER</span></h1>
-            <p>Basic File Encryption & Decryption System</p>
-        </header>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-        <main class="encryption-card">
+        <div class="brand">
+            <div class="brand-icon">J</div>
+            <div>
+                <h2>JOHN <span>THE RIPPER</span></h2>
+                <small>CIPHER SECURITY</small>
+            </div>
+        </div>
 
-            <h2>File Encryption</h2>
-            <p class="description">
-                Secure your text files using the Caesar Cipher algorithm.
-            </p>
+        <div class="nav-heading">MAIN MENU</div>
 
-            <form action="/process" method="POST" enctype="multipart/form-data">
+        <nav class="sidebar-nav">
 
-                <div class="form-group">
-                    <label>Select Your Text File</label>
+            <a href="#cipher" class="nav-link active">
+                <span>⌘</span> Cipher Encryption / Decryption
+            </a>
 
-                    <div class="upload-box">
-                        <input type="file" name="file" id="fileInput"
-                               accept=".txt" required>
+            <a href="#about" class="nav-link">
+                <span>ⓘ</span> About Project
+            </a>
 
-                        <div class="upload-content">
-                            <span class="upload-icon">📁</span>
-                            <p>Choose a file to upload</p>
-                            <small id="fileName">Only .txt files supported</small>
+            <a href="#contact" class="nav-link">
+                <span>✉</span> Contact & Feedback
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>JOHN THE RIPPER</p>
+            <span>Version 1.0.0</span>
+            <small>Academic ICT Project</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- CIPHER SECTION -->
+        <section id="cipher" class="page-section">
+
+            <div class="top-heading">
+                <div>
+                    <span class="eyebrow">01 / FILE SECURITY</span>
+                    <h1>Cipher Encryption</h1>
+                    <p>Protect your text files using the Caesar Cipher algorithm.</p>
+                </div>
+
+<div class="status">
+    <span class="status-dot"></span>
+    SYSTEM ONLINE
+</div>
+            </div>
+
+            <div class="cipher-card">
+
+                <div class="card-heading">
+                    <h2>File Encryption & Decryption</h2>
+                    <p>Upload your file and configure your encryption settings.</p>
+                </div>
+
+                <form action="/process"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <div class="form-group">
+                        <label>Select Your Text File</label>
+
+                        <div class="upload-box">
+                            <input type="file"
+                                   name="file"
+                                   id="fileInput"
+                                   accept=".txt"
+                                   required>
+
+                            <div class="upload-content">
+                                <div class="upload-icon">⇧</div>
+                                <h3>Upload Your File</h3>
+                                <p>Choose a TXT file from your computer</p>
+                                <small id="fileName">No file selected</small>
+                            </div>
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="key">Secret Encryption Key</label>
+
+                        <input type="number"
+                               id="key"
+                               name="key"
+                               min="1"
+                               max="25"
+                               placeholder="Enter a key between 1 and 25"
+                               required>
+                    </div>
+
+                    <div class="button-group">
+
+                        <button type="submit"
+                                name="operation"
+                                value="encrypt"
+                                class="encrypt-btn">
+                            🔒 Encrypt File
+                        </button>
+
+                        <button type="submit"
+                                name="operation"
+                                value="decrypt"
+                                class="decrypt-btn">
+                            🔓 Decrypt File
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="security-note">
+                <span>ⓘ</span>
+                Caesar Cipher is an educational encryption technique.
+                It is not intended for protecting confidential information.
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="page-section">
+
+            <div class="top-heading">
+                <div>
+                    <span class="eyebrow">02 / PROJECT INFORMATION</span>
+                    <h1>About Our Project</h1>
+                    <p>Learn about the purpose and technology behind our application.</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+
+                <h2>Project Overview</h2>
+
+                <p>
+                    John_The_ripper is a basic file encryption and
+                    decryption web application developed as an
+                    academic Information and Communication Technology
+                    project. It uses the Caesar Cipher algorithm to
+                    transform readable text into encrypted text
+                    using a numerical secret key.
+                </p>
+
+                <div class="about-divider"></div>
+
+                <div class="about-feature">
+                    <div class="feature-icon">⌘</div>
+                    <div>
+                        <h3>Project Name</h3>
+                        <p>John_The_ripper</p>
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="key">Secret Encryption Key</label>
-
-                    <input
-                        type="number"
-                        id="key"
-                        name="key"
-                        min="1"
-                        max="25"
-                        placeholder="Enter key (1-25)"
-                        required
-                    >
+                <div class="about-feature">
+                    <div class="feature-icon">◇</div>
+                    <div>
+                        <h3>Project Purpose</h3>
+                        <p>Academic File Encryption & Decryption</p>
+                    </div>
                 </div>
 
-                <div class="button-group">
+                <div class="about-feature">
+                    <div class="feature-icon">⌂</div>
+                    <div>
+                        <h3>Development Team</h3>
+                        <p>COMSATS University Islamabad</p>
+                    </div>
+                </div>
 
-                    <button type="submit"
-                            name="operation"
-                            value="encrypt"
-                            class="encrypt-btn">
-                        🔒 Encrypt File
-                    </button>
+                <div class="about-divider"></div>
 
-                    <button type="submit"
-                            name="operation"
-                            value="decrypt"
-                            class="decrypt-btn">
-                        🔓 Decrypt File
-                    </button>
+                <h3>Our Objective</h3>
+
+                <p>
+                    Our main objective is to understand fundamental
+                    cryptography concepts, file handling, encryption
+                    algorithms and Python web development through
+                    a practical application.
+                </p>
+
+                <h3>How It Works</h3>
+
+                <p>
+                    Users upload a TXT file, enter a secret key
+                    between 1 and 25, and select encryption or
+                    decryption. The application shifts alphabetic
+                    characters according to the key and generates
+                    a processed file for download.
+                </p>
+
+                <h3>Technologies Used</h3>
+
+                <div class="tech-list">
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="idea-box">
+                    <h3>Have an idea?</h3>
+                    <p>
+                        We welcome suggestions, bug reports and
+                        creative ideas that can make
+                        John_The_ripper better.
+                    </p>
+                    <a href="#contact">Share your feedback →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="page-section">
+
+            <div class="top-heading">
+                <div>
+                    <span class="eyebrow">03 / GET IN TOUCH</span>
+                    <h1>Contact & Feedback</h1>
+                    <p>Connect with our team and share your experience.</p>
+                </div>
+            </div>
+
+            <div class="contact-layout">
+
+                <!-- LEFT CONTACT INFORMATION -->
+                <div class="contact-information">
+
+                    <span class="eyebrow">01 / CONTACT INFORMATION</span>
+
+                    <h2>Let's Connect</h2>
+
+                    <p class="contact-description">
+                        John_The_ripper is an educational cybersecurity
+                        project developed to demonstrate basic file
+                        encryption using the Caesar Cipher algorithm.
+                    </p>
+
+                    <div class="contact-detail">
+                        <div class="detail-icon">⌘</div>
+                        <div>
+                            <h4>Project Name</h4>
+                            <p>John_The_ripper</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="detail-icon">✉</div>
+                        <div>
+                            <h4>Purpose</h4>
+                            <p>Academic ICT Project</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="detail-icon">⌂</div>
+                        <div>
+                            <h4>Development Team</h4>
+                            <p>COMSATS University Islamabad</p>
+                        </div>
+                    </div>
+
+                    <div class="idea-box">
+                        <h3>Have an idea?</h3>
+                        <p>
+                            We welcome suggestions, bug reports and
+                            ideas that can make our project better.
+                        </p>
+                    </div>
+
+<div class="email-card">
+
+    <h3>Contact Us</h3>
+
+    <a href="#">
+        <span>✉</span>
+        Member 01 Email
+    </a>
+
+    <a href="#">
+        <span>✉</span>
+        Member 02 Email
+    </a>
+
+    <a href="#">
+        <span>✉</span>
+        Member 03 Email
+    </a>
+
+</div>
 
                 </div>
 
-            </form>
 
-        </main>
+                <!-- RIGHT FEEDBACK FORM -->
+                <div class="feedback-card">
 
-        <footer>
-            <p>John_The_ripper | ICT Project</p>
-            <small>Powered by Python & Caesar Cipher</small>
+                    <span class="eyebrow">02 / SHARE YOUR EXPERIENCE</span>
+
+                    <h2>Send Us Your Feedback</h2>
+
+                    <p class="feedback-description">
+                        Complete the form below to share your experience
+                        with our project.
+                    </p>
+
+                    <form id="feedbackForm">
+
+                        <div class="form-group">
+                            <label for="visitorName">Your Name</label>
+                            <input type="text"
+                                   id="visitorName"
+                                   placeholder="Enter your name"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="visitorEmail">Email Address</label>
+                            <input type="email"
+                                   id="visitorEmail"
+                                   placeholder="Enter your email"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedbackCategory">Feedback Category</label>
+
+                            <select id="feedbackCategory" required>
+                                <option value="">Select a category</option>
+                                <option>General Feedback</option>
+                                <option>Bug Report</option>
+                                <option>Feature Suggestion</option>
+                                <option>Technical Question</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedbackRating">Rate Your Experience</label>
+
+                            <select id="feedbackRating" required>
+                                <option value="">Select your rating</option>
+                                <option>★★★★★ - Excellent</option>
+                                <option>★★★★ - Very Good</option>
+                                <option>★★★ - Good</option>
+                                <option>★★ - Average</option>
+                                <option>★ - Needs Improvement</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedbackMessage">Your Message</label>
+
+                            <textarea id="feedbackMessage"
+                                      rows="5"
+                                      placeholder="Write your feedback or message here..."
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit" class="feedback-btn">
+                            SUBMIT FEEDBACK <span>⟶</span>
+                        </button>
+
+                        <p id="feedbackStatus" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            JOHN_THE_RIPPER | ICT PROJECT
+            <span>Built with Python & Flask</span>
         </footer>
 
-    </div>
+    </main>
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>
