@@ -151,3 +151,49 @@ const recipients = [
     window.location.href = mailtoLink;
 
 });
+
+// =====================================
+// MULTIPLE TXT FILE SELECTION
+// =====================================
+
+const fileInput = document.getElementById("file");
+const fileList = document.getElementById("file-list");
+
+if (fileInput && fileList) {
+
+    fileInput.addEventListener("change", function () {
+
+        fileList.innerHTML = "";
+
+        const files = Array.from(this.files);
+
+        if (files.length === 0) {
+            fileList.textContent = "No files selected";
+            return;
+        }
+
+        const heading = document.createElement("p");
+        heading.textContent = `${files.length} file(s) selected`;
+        heading.className = "file-count";
+
+        fileList.appendChild(heading);
+
+        files.forEach(file => {
+
+            const item = document.createElement("div");
+            item.className = "selected-file";
+
+            const icon = document.createElement("span");
+            icon.textContent = "📄";
+
+            const name = document.createElement("span");
+            name.textContent = file.name;
+
+            item.appendChild(icon);
+            item.appendChild(name);
+
+            fileList.appendChild(item);
+        });
+
+    });
+}
