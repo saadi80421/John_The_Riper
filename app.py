@@ -2,17 +2,9 @@
 from flask import Flask, render_template, request, send_file
 from cipher import caesar_encrypt, caesar_decrypt
 
-import os
 import io
 
 app = Flask(__name__)
-
-UPLOAD_FOLDER = "uploads"
-OUTPUT_FOLDER = "outputs"
-
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-os.makedirs(OUTPUT_FOLDER, exist_ok=True)
-
 
 @app.route("/")
 def home():
