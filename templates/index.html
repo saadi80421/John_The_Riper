@@ -6,12 +6,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Stylish browser tab title -->
+    <!-- Browser Tab Title -->
     <title>John The Ripper</title>
 
-    <!-- Browser favicon -->
-<link rel="icon" type="image/svg+xml"
-      href="{{ url_for('static', filename='images/favicon.png') }}?v=2">
+    <!-- Browser Favicon -->
+    <link rel="icon" type="image/svg+xml"
+          href="{{ url_for('static', filename='images/favicon.svg') }}?v=2">
 
     <!-- CSS -->
     <link rel="stylesheet"
@@ -22,16 +22,20 @@
 
 <div class="app-layout">
 
-    <!-- SIDEBAR -->
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+
     <aside class="sidebar">
 
-<div class="brand">
-    <div class="brand-icon">J</div>
-    <div>
-        <h2>JOHN <span>THE RIPPER</span></h2>
-        <small>CIPHER SECURITY</small>
-    </div>
-</div>
+        <div class="brand">
+            <div class="brand-icon">J</div>
+
+            <div>
+                <h2>JOHN <span>THE RIPPER</span></h2>
+                <small>CIPHER SECURITY</small>
+            </div>
+        </div>
 
         <div class="nav-heading">MAIN MENU</div>
 
@@ -51,90 +55,129 @@
 
         </nav>
 
-<div class="sidebar-footer">
-    <p>JOHN THE RIPPER</p>
-    <span>Version 1.0.0</span>
-    <small>Academic ICT Project</small>
-</div>
+        <div class="sidebar-footer">
+            <p>JOHN THE RIPPER</p>
+            <span>Version 1.0.0</span>
+            <small>Academic ICT Project</small>
+        </div>
 
     </aside>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
     <main class="main-content">
 
-        <!-- CIPHER SECTION -->
+
+        <!-- =================================
+             CIPHER SECTION
+        ================================== -->
+
         <section id="cipher" class="page-section">
 
             <div class="top-heading">
+
                 <div>
                     <span class="eyebrow">01 / FILE SECURITY</span>
+
                     <h1>Cipher Encryption/Decryption</h1>
-                    <p>Protect your text files using the Caesar Cipher algorithm.</p>
+
+                    <p>
+                        Protect your text files using the Caesar Cipher algorithm.
+                    </p>
                 </div>
 
-<div class="status">
-    <span class="status-dot"></span>
-    SYSTEM ONLINE
-</div>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+
             </div>
+
 
             <div class="cipher-card">
 
                 <div class="card-heading">
+
                     <h2>File Encryption & Decryption</h2>
-                    <p>Upload your file and configure your encryption settings.</p>
+
+                    <p>
+                        Upload your file and configure your encryption settings.
+                    </p>
+
                 </div>
+
 
                 <form action="/process"
                       method="POST"
                       enctype="multipart/form-data">
 
+
+                    <!-- FILE UPLOAD -->
+
                     <div class="form-group">
-                        <label>Select Your Text File</label>
 
-                        <div class="upload-box">
-                            <input type="file"
-                                   name="file"
-                                   id="fileInput"
-                                   accept=".txt"
-                                   required>
+                        <label for="fileInput">Select TXT File</label>
 
-                            <div class="upload-content">
-                                <div class="upload-icon">⇧</div>
-                                <h3>Upload Your File</h3>
-                                <p>Choose a TXT file from your computer</p>
-                                <small id="fileName">No file selected</small>
-                            </div>
-                        </div>
+                        <input
+                            type="file"
+                            id="fileInput"
+                            name="file"
+                            accept=".txt"
+                            required
+                        >
+
+                        <span id="fileName">
+                            Only .txt files supported
+                        </span>
+
                     </div>
 
+
+                    <!-- SECRET KEY -->
+
                     <div class="form-group">
+
                         <label for="key">Secret Encryption Key</label>
 
-                        <input type="number"
-                               id="key"
-                               name="key"
-                               min="1"
-                               max="25"
-                               placeholder="Enter a key between 1 and 25"
-                               required>
+                        <input
+                            type="number"
+                            id="key"
+                            name="key"
+                            min="1"
+                            max="25"
+                            placeholder="Enter a key between 1 and 25"
+                            required
+                        >
+
                     </div>
+
+
+                    <!-- ENCRYPTION / DECRYPTION BUTTONS -->
 
                     <div class="button-group">
 
-                        <button type="submit"
-                                name="operation"
-                                value="encrypt"
-                                class="encrypt-btn">
+                        <button
+                            type="submit"
+                            name="operation"
+                            value="encrypt"
+                            class="encrypt-btn">
+
                             🔒 Encrypt File
+
                         </button>
 
-                        <button type="submit"
-                                name="operation"
-                                value="decrypt"
-                                class="decrypt-btn">
+
+                        <button
+                            type="submit"
+                            name="operation"
+                            value="decrypt"
+                            class="decrypt-btn">
+
                             🔓 Decrypt File
+
                         </button>
 
                     </div>
@@ -143,25 +186,42 @@
 
             </div>
 
+
+            <!-- SECURITY NOTE -->
+
             <div class="security-note">
+
                 <span>ⓘ</span>
+
                 Caesar Cipher is an educational encryption technique.
                 It is not intended for protecting confidential information.
+
             </div>
 
         </section>
 
 
-        <!-- ABOUT SECTION -->
+
+        <!-- =================================
+             ABOUT SECTION
+        ================================== -->
+
         <section id="about" class="page-section">
 
             <div class="top-heading">
+
                 <div>
                     <span class="eyebrow">02 / PROJECT INFORMATION</span>
+
                     <h1>About Our Project</h1>
-                    <p>Learn about the purpose and technology behind our application.</p>
+
+                    <p>
+                        Learn about the purpose and technology behind our application.
+                    </p>
                 </div>
+
             </div>
+
 
             <div class="about-card">
 
@@ -176,33 +236,54 @@
                     using a numerical secret key.
                 </p>
 
+
                 <div class="about-divider"></div>
 
+
+                <!-- PROJECT DETAILS -->
+
                 <div class="about-feature">
+
                     <div class="feature-icon">⌘</div>
+
                     <div>
                         <h3>Project Name</h3>
                         <p>John The Ripper</p>
                     </div>
+
                 </div>
 
+
                 <div class="about-feature">
+
                     <div class="feature-icon">◇</div>
+
                     <div>
                         <h3>Project Purpose</h3>
                         <p>Academic File Encryption & Decryption</p>
                     </div>
+
                 </div>
+
 
                 <div class="about-feature">
+
                     <div class="feature-icon">⌂</div>
+
                     <div>
                         <h3>Development Team</h3>
-                        <p>COMSATS University Islamabad (Wah Campus)</p>
+                        <p>
+                            COMSATS University Islamabad (Wah Campus)
+                        </p>
                     </div>
+
                 </div>
 
+
                 <div class="about-divider"></div>
+
+
+                <!-- PROJECT OBJECTIVE -->
 
                 <h3>Our Objective</h3>
 
@@ -212,6 +293,9 @@
                     algorithms and Python web development through
                     a practical application.
                 </p>
+
+
+                <!-- HOW IT WORKS -->
 
                 <h3>How It Works</h3>
 
@@ -225,180 +309,292 @@
 
 
 
-<!-- TEAM MEMBERS -->
+                <!-- =================================
+                     TEAM MEMBERS
+                ================================== -->
 
-<h3>Our Team Members</h3>
+                <h3>Our Team Members</h3>
 
-<p>
-    John The Ripper is developed through teamwork,
-    collaboration and shared learning.
-</p>
-
-<div class="team-members">
-
-    <div class="team-member">
-        <div class="member-avatar">01</div>
-        <div>
-            <h4>Muhammad Saad Rafiq | 094</h4>
-            <span>Project Leader | Backend Coder | Python Developer</span>
-        </div>
-    </div>
-
-    <div class="team-member">
-        <div class="member-avatar">02</div>
-        <div>
-            <h4>Asma Shoaib | 072</h4>
-            <span>Frontend Developer | HTML/CSS</span>
-        </div>
-    </div>
-
-    <div class="team-member">
-        <div class="member-avatar">03</div>
-        <div>
-            <h4>Shayan Ahmed | 087</h4>
-            <span>Frontend Developer | UI/UX Designer </span>
-        </div>
-    </div>
-
-</div>
+                <p>
+                    John The Ripper is developed through teamwork,
+                    collaboration and shared learning.
+                </p>
 
 
-<h3>Technologies Used</h3>
-
-<p>
-    Our project uses the following technologies to build,
-    design and operate the file encryption application.
-</p>
-
-<div class="tech-list">
-
-    <!-- PYTHON -->
-    <details class="tech-item">
-        <summary>Python <span>＋</span></summary>
-        <div class="tech-info">
-            <h4>Where is it used?</h4>
-            <p>
-                Python is used in the backend of John The Ripper
-                to perform Caesar Cipher encryption and decryption,
-                process uploaded files and generate output files.
-            </p>
-
-            <h4>Why is it used?</h4>
-            <p>
-                Python provides simple syntax, built-in file handling
-                and useful programming features that make implementing
-                encryption algorithms easier.
-            </p>
-        </div>
-    </details>
+                <div class="team-members">
 
 
-    <!-- FLASK -->
-    <details class="tech-item">
-        <summary>Flask <span>＋</span></summary>
-        <div class="tech-info">
-            <h4>Where is it used?</h4>
-            <p>
-                Flask connects the Python backend with the website.
-                It handles webpage rendering, file upload requests
-                and communication with the encryption functionality.
-            </p>
+                    <!-- MEMBER 01 -->
 
-            <h4>Why is it used?</h4>
-            <p>
-                Flask is a lightweight Python web framework that
-                makes it easier to create web applications and
-                connect frontend pages with backend code.
-            </p>
-        </div>
-    </details>
+                    <div class="team-member">
+
+                        <div class="member-avatar">01</div>
+
+                        <div>
+                            <h4>Muhammad Saad Rafiq | 094</h4>
+
+                            <span>
+                                Project Leader | Backend Coder | Python Developer
+                            </span>
+                        </div>
+
+                    </div>
 
 
-    <!-- HTML -->
-    <details class="tech-item">
-        <summary>HTML5 <span>＋</span></summary>
-        <div class="tech-info">
-            <h4>Where is it used?</h4>
-            <p>
-                HTML is used to create the structure of our website,
-                including the sidebar, navigation links, file upload
-                form, About section and Contact section.
-            </p>
+                    <!-- MEMBER 02 -->
 
-            <h4>Why is it used?</h4>
-            <p>
-                HTML provides the basic structure and elements
-                required to display website content and create
-                interactive forms.
-            </p>
-        </div>
-    </details>
+                    <div class="team-member">
+
+                        <div class="member-avatar">02</div>
+
+                        <div>
+                            <h4>Asma Shoaib | 072</h4>
+
+                            <span>
+                                Frontend Developer | HTML/CSS
+                            </span>
+                        </div>
+
+                    </div>
 
 
-    <!-- CSS -->
-    <details class="tech-item">
-        <summary>CSS3 <span>＋</span></summary>
-        <div class="tech-info">
-            <h4>Where is it used?</h4>
-            <p>
-                CSS is used to style the entire website, including
-                the dark cybersecurity theme, sidebar, buttons,
-                background image, cards and responsive layouts.
-            </p>
+                    <!-- MEMBER 03 -->
 
-            <h4>Why is it used?</h4>
-            <p>
-                CSS improves the appearance, readability and
-                user experience of the website through colours,
-                layouts, animations and responsive design.
-            </p>
-        </div>
-    </details>
+                    <div class="team-member">
+
+                        <div class="member-avatar">03</div>
+
+                        <div>
+                            <h4>Shayan Ahmed | 087</h4>
+
+                            <span>
+                                Frontend Developer | UI/UX Designer
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
 
 
-    <!-- JAVASCRIPT -->
-    <details class="tech-item">
-        <summary>JavaScript <span>＋</span></summary>
-        <div class="tech-info">
-            <h4>Where is it used?</h4>
-            <p>
-                JavaScript handles frontend interactions such as
-                displaying the selected filename, updating active
-                sidebar navigation and preparing feedback emails.
-            </p>
 
-            <h4>Why is it used?</h4>
-            <p>
-                JavaScript makes the website more interactive
-                by responding to user actions without requiring
-                a complete page reload for every interaction.
-            </p>
-        </div>
-    </details>
+                <!-- =================================
+                     TECHNOLOGIES USED
+                ================================== -->
 
-</div>
+                <h3>Technologies Used</h3>
 
+                <p>
+                    Our project uses the following technologies to build,
+                    design and operate the file encryption application.
+                </p>
+
+
+                <div class="tech-list">
+
+
+                    <!-- PYTHON -->
+
+                    <details class="tech-item">
+
+                        <summary>
+                            Python <span>＋</span>
+                        </summary>
+
+                        <div class="tech-info">
+
+                            <h4>Where is it used?</h4>
+
+                            <p>
+                                Python is used in the backend of John The Ripper
+                                to perform Caesar Cipher encryption and decryption,
+                                process uploaded files and generate output files.
+                            </p>
+
+                            <h4>Why is it used?</h4>
+
+                            <p>
+                                Python provides simple syntax, built-in file handling
+                                and useful programming features that make implementing
+                                encryption algorithms easier.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+
+                    <!-- FLASK -->
+
+                    <details class="tech-item">
+
+                        <summary>
+                            Flask <span>＋</span>
+                        </summary>
+
+                        <div class="tech-info">
+
+                            <h4>Where is it used?</h4>
+
+                            <p>
+                                Flask connects the Python backend with the website.
+                                It handles webpage rendering, file upload requests
+                                and communication with the encryption functionality.
+                            </p>
+
+                            <h4>Why is it used?</h4>
+
+                            <p>
+                                Flask is a lightweight Python web framework that
+                                makes it easier to create web applications and
+                                connect frontend pages with backend code.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+
+                    <!-- HTML5 -->
+
+                    <details class="tech-item">
+
+                        <summary>
+                            HTML5 <span>＋</span>
+                        </summary>
+
+                        <div class="tech-info">
+
+                            <h4>Where is it used?</h4>
+
+                            <p>
+                                HTML is used to create the structure of our website,
+                                including the sidebar, navigation links, file upload
+                                form, About section and Contact section.
+                            </p>
+
+                            <h4>Why is it used?</h4>
+
+                            <p>
+                                HTML provides the basic structure and elements
+                                required to display website content and create
+                                interactive forms.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+
+                    <!-- CSS3 -->
+
+                    <details class="tech-item">
+
+                        <summary>
+                            CSS3 <span>＋</span>
+                        </summary>
+
+                        <div class="tech-info">
+
+                            <h4>Where is it used?</h4>
+
+                            <p>
+                                CSS is used to style the entire website, including
+                                the dark cybersecurity theme, sidebar, buttons,
+                                background image, cards and responsive layouts.
+                            </p>
+
+                            <h4>Why is it used?</h4>
+
+                            <p>
+                                CSS improves the appearance, readability and
+                                user experience of the website through colours,
+                                layouts, animations and responsive design.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+
+                    <!-- JAVASCRIPT -->
+
+                    <details class="tech-item">
+
+                        <summary>
+                            JavaScript <span>＋</span>
+                        </summary>
+
+                        <div class="tech-info">
+
+                            <h4>Where is it used?</h4>
+
+                            <p>
+                                JavaScript handles frontend interactions such as
+                                displaying the selected filename, updating active
+                                sidebar navigation and preparing feedback emails.
+                            </p>
+
+                            <h4>Why is it used?</h4>
+
+                            <p>
+                                JavaScript makes the website more interactive
+                                by responding to user actions without requiring
+                                a complete page reload for every interaction.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                </div>
+
+            </div>
 
         </section>
 
 
-        <!-- CONTACT SECTION -->
+
+        <!-- =================================
+             CONTACT SECTION
+        ================================== -->
+
         <section id="contact" class="page-section">
 
+
             <div class="top-heading">
+
                 <div>
                     <span class="eyebrow">03 / GET IN TOUCH</span>
+
                     <h1>Contact & Feedback</h1>
-                    <p>Connect with our team and share your experience.</p>
+
+                    <p>
+                        Connect with our team and share your experience.
+                    </p>
                 </div>
+
             </div>
+
+
 
             <div class="contact-layout">
 
-                <!-- LEFT CONTACT INFORMATION -->
+
+                <!-- =================================
+                     LEFT CONTACT INFORMATION
+                ================================== -->
+
                 <div class="contact-information">
 
-                    <span class="eyebrow">01 / CONTACT INFORMATION</span>
+                    <span class="eyebrow">
+                        01 / CONTACT INFORMATION
+                    </span>
 
                     <h2>Let's Connect</h2>
 
@@ -408,66 +604,115 @@
                         encryption using the Caesar Cipher algorithm.
                     </p>
 
+
+                    <!-- PROJECT NAME -->
+
                     <div class="contact-detail">
+
                         <div class="detail-icon">⌘</div>
+
                         <div>
                             <h4>Project Name</h4>
                             <p>John The Ripper</p>
                         </div>
+
                     </div>
 
+
+                    <!-- PROJECT PURPOSE -->
+
                     <div class="contact-detail">
+
                         <div class="detail-icon">✉</div>
+
                         <div>
                             <h4>Purpose</h4>
                             <p>Academic ICT Project</p>
                         </div>
+
                     </div>
+
+
+                    <!-- DEVELOPMENT TEAM -->
 
                     <div class="contact-detail">
+
                         <div class="detail-icon">⌂</div>
+
                         <div>
                             <h4>Development Team</h4>
-                            <p>COMSATS University Islamabad (Wah Campus)</p>
+
+                            <p>
+                                COMSATS University Islamabad (Wah Campus)
+                            </p>
                         </div>
+
                     </div>
 
+
+
+                    <!-- IDEA BOX -->
+
                     <div class="idea-box">
+
                         <h3>Have an idea?</h3>
+
                         <p>
                             We welcome suggestions, bug reports and
                             ideas that can make our project better.
                         </p>
+
                     </div>
 
-<div class="email-card">
 
-    <h3>Contact Us</h3>
 
-<a href="mailto:ch.saadirafiq804@gmail.com">
-    <span>✉</span>
-    ch.saadirafiq804@gmail.com | Project Ownership
-</a>
+                    <!-- EMAIL CONTACTS -->
 
-    <a href="mailto:member2@gmail.com">
-        <span>✉</span>
-        Member 02 Email
-    </a>
+                    <div class="email-card">
 
-    <a href="mailto:member3@gmail.com">
-        <span>✉</span>
-        Member 03 Email
-    </a>
+                        <h3>Contact Us</h3>
 
-</div>
+                        <a href="mailto:ch.saadirafiq804@gmail.com">
+
+                            <span>✉</span>
+
+                            ch.saadirafiq804@gmail.com | Project Ownership
+
+                        </a>
+
+
+                        <a href="mailto:member2@gmail.com">
+
+                            <span>✉</span>
+
+                            Member 02 Email
+
+                        </a>
+
+
+                        <a href="mailto:member3@gmail.com">
+
+                            <span>✉</span>
+
+                            Member 03 Email
+
+                        </a>
+
+                    </div>
 
                 </div>
 
 
-                <!-- RIGHT FEEDBACK FORM -->
+
+                <!-- =================================
+                     RIGHT FEEDBACK FORM
+                ================================== -->
+
                 <div class="feedback-card">
 
-                    <span class="eyebrow">02 / SHARE YOUR EXPERIENCE</span>
+                    <span class="eyebrow">
+                        02 / SHARE YOUR EXPERIENCE
+                    </span>
 
                     <h2>Send Us Your Feedback</h2>
 
@@ -476,62 +721,135 @@
                         with our project.
                     </p>
 
+
                     <form id="feedbackForm">
 
-                        <div class="form-group">
-                            <label for="visitorName">Your Name</label>
-                            <input type="text"
-                                   id="visitorName"
-                                   placeholder="Enter your name"
-                                   required>
-                        </div>
+
+                        <!-- VISITOR NAME -->
 
                         <div class="form-group">
-                            <label for="visitorEmail">Email Address</label>
-                            <input type="email"
-                                   id="visitorEmail"
-                                   placeholder="Enter your email"
-                                   required>
+
+                            <label for="visitorName">
+                                Your Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="visitorName"
+                                placeholder="Enter your name"
+                                required
+                            >
+
                         </div>
 
+
+
+                        <!-- VISITOR EMAIL -->
+
                         <div class="form-group">
-                            <label for="feedbackCategory">Feedback Category</label>
+
+                            <label for="visitorEmail">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="visitorEmail"
+                                placeholder="Enter your email"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- FEEDBACK CATEGORY -->
+
+                        <div class="form-group">
+
+                            <label for="feedbackCategory">
+                                Feedback Category
+                            </label>
 
                             <select id="feedbackCategory" required>
-                                <option value="">Select a category</option>
+
+                                <option value="">
+                                    Select a category
+                                </option>
+
                                 <option>General Feedback</option>
+
                                 <option>Bug Report</option>
+
                                 <option>Feature Suggestion</option>
+
                                 <option>Technical Question</option>
+
                                 <option>Other</option>
+
                             </select>
+
                         </div>
 
+
+
+                        <!-- FEEDBACK RATING -->
+
                         <div class="form-group">
-                            <label for="feedbackRating">Rate Your Experience</label>
+
+                            <label for="feedbackRating">
+                                Rate Your Experience
+                            </label>
 
                             <select id="feedbackRating" required>
-                                <option value="">Select your rating</option>
+
+                                <option value="">
+                                    Select your rating
+                                </option>
+
                                 <option>★★★★★ - Excellent</option>
+
                                 <option>★★★★ - Very Good</option>
+
                                 <option>★★★ - Good</option>
+
                                 <option>★★ - Average</option>
+
                                 <option>★ - Needs Improvement</option>
+
                             </select>
+
                         </div>
+
+
+
+                        <!-- FEEDBACK MESSAGE -->
 
                         <div class="form-group">
-                            <label for="feedbackMessage">Your Message</label>
 
-                            <textarea id="feedbackMessage"
-                                      rows="5"
-                                      placeholder="Write your feedback or message here..."
-                                      required></textarea>
+                            <label for="feedbackMessage">
+                                Your Message
+                            </label>
+
+                            <textarea
+                                id="feedbackMessage"
+                                rows="5"
+                                placeholder="Write your feedback or message here..."
+                                required
+                            ></textarea>
+
                         </div>
 
+
+
+                        <!-- SUBMIT BUTTON -->
+
                         <button type="submit" class="feedback-btn">
+
                             SUBMIT FEEDBACK <span>⟶</span>
+
                         </button>
+
 
                         <p id="feedbackStatus" aria-live="polite"></p>
 
@@ -543,14 +861,27 @@
 
         </section>
 
-<footer class="main-footer">
-    JOHN THE RIPPER | ICT PROJECT
-    <span>Built with Python & Flask</span>
-</footer>
+
+
+        <!-- =================================
+             FOOTER
+        ================================== -->
+
+        <footer class="main-footer">
+
+            JOHN THE RIPPER | ICT PROJECT
+
+            <span>Built with Python & Flask</span>
+
+        </footer>
+
 
     </main>
 
 </div>
+
+
+<!-- JAVASCRIPT -->
 
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 

@@ -6,17 +6,19 @@
 const fileInput = document.getElementById("fileInput");
 const fileName = document.getElementById("fileName");
 
-fileInput.addEventListener("change", function () {
+if (fileInput && fileName) {
 
-    if (this.files.length > 0) {
-        fileName.textContent = "Selected: " + this.files[0].name;
-    } else {
-        fileName.textContent = "No file selected";
-    }
+    fileInput.addEventListener("change", function () {
 
-});
+        if (this.files.length > 0) {
+            fileName.textContent = "Selected: " + this.files[0].name;
+        } else {
+            fileName.textContent = "No file selected";
+        }
 
+    });
 
+}
 
 
 /* =================================
@@ -30,7 +32,8 @@ function updateActiveNavigation() {
 
     let currentSection = "cipher";
 
-    const scrollPosition = window.scrollY + window.innerHeight * 0.35;
+    const scrollPosition =
+        window.scrollY + window.innerHeight * 0.35;
 
     sections.forEach(section => {
 
@@ -74,80 +77,61 @@ navLinks.forEach(link => {
 });
 
 
-// Observe all three sections
-
-sections.forEach(section => {
-    observer.observe(section);
-});
-
-
-// Update active navigation immediately when clicked
-
-navLinks.forEach(link => {
-
-    link.addEventListener("click", function () {
-
-        navLinks.forEach(item => {
-            item.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
-    });
-
-});
-
-
-
 /* =================================
    FEEDBACK FORM
 ================================= */
 
 const feedbackForm = document.getElementById("feedbackForm");
 
-feedbackForm.addEventListener("submit", function (event) {
+if (feedbackForm) {
 
-    event.preventDefault();
+    feedbackForm.addEventListener("submit", function (event) {
 
-    const name = document.getElementById("visitorName").value.trim();
-    const email = document.getElementById("visitorEmail").value.trim();
-    const category = document.getElementById("feedbackCategory").value;
-    const rating = document.getElementById("feedbackRating").value;
-    const message = document.getElementById("feedbackMessage").value.trim();
+        event.preventDefault();
 
-    if (!name || !email || !category || !rating || !message) {
+        const name = document.getElementById("visitorName").value.trim();
+        const email = document.getElementById("visitorEmail").value.trim();
+        const category = document.getElementById("feedbackCategory").value;
+        const rating = document.getElementById("feedbackRating").value;
+        const message = document.getElementById("feedbackMessage").value.trim();
+
+        if (!name || !email || !category || !rating || !message) {
+
+            document.getElementById("feedbackStatus").textContent =
+                "Please complete all fields.";
+
+            return;
+        }
+
+        const recipients = [
+            "member1@example.com",
+            "member2@example.com",
+            "member3@example.com"
+        ];
+
+        const subject = encodeURIComponent(
+            "John The Ripper - " + category
+        );
+
+        const body = encodeURIComponent(
+            "Feedback from John The Ripper Website\n\n" +
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Category: " + category + "\n" +
+            "Rating: " + rating + "\n\n" +
+            "Message:\n" + message
+        );
+
+        const mailtoLink =
+            "mailto:" + recipients.join(",") +
+            "?subject=" + subject +
+            "&body=" + body;
+
         document.getElementById("feedbackStatus").textContent =
-            "Please complete all fields.";
-        return;
-    }
+            "Opening your email application...";
 
-const recipients = [
-    "member1@example.com",
-    "member2@example.com",
-    "member3@example.com"
-];
+        window.location.href = mailtoLink;
 
-    const subject = encodeURIComponent(
-        "John_The_ripper - " + category
-    );
+    });
 
-    const body = encodeURIComponent(
-        "Feedback from John_The_ripper Website\n\n" +
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n" +
-        "Category: " + category + "\n" +
-        "Rating: " + rating + "\n\n" +
-        "Message:\n" + message
-    );
-
-    const mailtoLink =
-        "mailto:" + recipients.join(",") +
-        "?subject=" + subject +
-        "&body=" + body;
-
-    document.getElementById("feedbackStatus").textContent =
-        "Opening your email application...";
-
-    window.location.href = mailtoLink;
-
-});
+}
