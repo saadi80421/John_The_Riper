@@ -1083,3 +1083,200 @@ input, select, textarea {
         grid-template-columns: 1fr;
     }
 }
+
+
+
+/* =========================================
+   READABILITY IMPROVEMENT
+   LARGER TEXT WITHOUT GLOBAL ZOOM
+========================================= */
+
+/* General website text */
+body {
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+/* Sidebar branding */
+.brand h2 {
+    font-size: 19px;
+}
+
+.brand small {
+    font-size: 12px;
+}
+
+.nav-heading {
+    font-size: 13px;
+}
+
+.nav-link {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.sidebar-footer p {
+    font-size: 14px;
+}
+
+.sidebar-footer span {
+    font-size: 12px;
+}
+
+.sidebar-footer small {
+    font-size: 12px;
+}
+
+/* Main headings */
+.top-heading h1 {
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.top-heading p {
+    font-size: 16px;
+}
+
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 1.2px;
+}
+
+/* Status indicator */
+.status {
+    font-size: 13px;
+}
+
+/* Card headings */
+.card-heading h2,
+.about-card h2,
+.feedback-card h2,
+.contact-information h2 {
+    font-size: 25px;
+}
+
+.card-heading p,
+.contact-description,
+.feedback-description {
+    font-size: 16px;
+}
+
+/* Form labels */
+.form-group label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    font-size: 16px;
+}
+
+/* Selected file name */
+#fileName {
+    font-size: 14px;
+}
+
+/* Action buttons */
+.button-group button,
+.feedback-btn {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Security note */
+.security-note {
+    font-size: 15px;
+}
+
+/* About section */
+.about-card p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.about-card h3 {
+    font-size: 20px;
+}
+
+.about-feature h3 {
+    font-size: 17px;
+}
+
+.about-feature p {
+    font-size: 15px;
+}
+
+/* Team members */
+.team-member h4 {
+    font-size: 16px;
+}
+
+.team-member span {
+    font-size: 14px;
+}
+
+/* Technology dropdowns */
+.tech-item summary {
+    font-size: 16px;
+}
+
+.tech-info h4 {
+    font-size: 16px;
+}
+
+.tech-info p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Contact section */
+.contact-detail h4 {
+    font-size: 16px;
+}
+
+.contact-detail p {
+    font-size: 15px;
+}
+
+.idea-box h3,
+.email-card h3 {
+    font-size: 19px;
+}
+
+.idea-box p,
+.email-card a {
+    font-size: 15px;
+}
+
+/* Feedback form */
+.feedback-card label {
+    font-size: 15px;
+}
+
+/* Footer */
+.main-footer {
+    font-size: 13px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+
+    .top-heading h1 {
+        font-size: 27px;
+    }
+
+    .card-heading h2,
+    .about-card h2,
+    .feedback-card h2,
+    .contact-information h2 {
+        font-size: 22px;
+    }
+
+    .about-card p,
+    .card-heading p {
+        font-size: 15px;
+    }
+
+}
