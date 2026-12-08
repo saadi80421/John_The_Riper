@@ -17,11 +17,71 @@ fileInput.addEventListener("change", function () {
 });
 
 
+
+
 /* =================================
-   SIDEBAR ACTIVE NAVIGATION
+   LIVE SIDEBAR NAVIGATION
 ================================= */
 
+const sections = document.querySelectorAll(".page-section");
 const navLinks = document.querySelectorAll(".nav-link");
+
+function updateActiveNavigation() {
+
+    let currentSection = "cipher";
+
+    const scrollPosition = window.scrollY + window.innerHeight * 0.35;
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop;
+
+        if (scrollPosition >= sectionTop) {
+            currentSection = section.id;
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + currentSection) {
+            link.classList.add("active");
+        }
+
+    });
+
+}
+
+// Detect scrolling
+window.addEventListener("scroll", updateActiveNavigation, {
+    passive: true
+});
+
+// Detect page loading
+window.addEventListener("load", updateActiveNavigation);
+
+// Update after clicking navigation
+navLinks.forEach(link => {
+
+    link.addEventListener("click", function () {
+
+        setTimeout(updateActiveNavigation, 100);
+
+    });
+
+});
+
+
+// Observe all three sections
+
+sections.forEach(section => {
+    observer.observe(section);
+});
+
+
+// Update active navigation immediately when clicked
 
 navLinks.forEach(link => {
 
@@ -36,6 +96,7 @@ navLinks.forEach(link => {
     });
 
 });
+
 
 
 /* =================================

@@ -473,21 +473,135 @@ button {
     color: white;
 }
 
+
+/* =================================
+   INTERACTIVE TECHNOLOGY BUTTONS
+================================= */
+
 .tech-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 20px;
+    align-items: start;
 }
 
-.tech-list span {
-    padding: 10px 17px;
-    color: var(--cyan);
-    background: rgba(80, 217, 208, 0.08);
-    border: 1px solid rgba(80, 217, 208, 0.25);
-    border-radius: 7px;
-    font-size: 12px;
+/* TECHNOLOGY BUTTON */
+
+.tech-item {
+    background: rgba(16, 28, 45, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s ease;
 }
+
+/* BLUE BORDER ON HOVER */
+
+.tech-item:hover {
+    border-color: #60a5fa;
+    box-shadow: 0 0 12px rgba(96, 165, 250, 0.12);
+    transform: translateY(-2px);
+}
+
+/* CLICKABLE TECHNOLOGY NAME */
+
+.tech-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 16px;
+
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.tech-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* PLUS / MINUS ICON */
+
+.tech-item summary span {
+    color: #60a5fa;
+    font-size: 19px;
+    transition: 0.3s;
+}
+
+/* OPEN STATE */
+
+.tech-item[open] {
+    border-color: #60a5fa;
+    background: rgba(16, 28, 45, 0.98);
+}
+
+.tech-item[open] summary {
+    border-bottom: 1px solid var(--border);
+    color: #60a5fa;
+}
+
+.tech-item[open] summary span {
+    transform: rotate(45deg);
+}
+
+/* DROPDOWN INFORMATION */
+
+.tech-info {
+    padding: 16px;
+    animation: techDropdown 0.25s ease;
+}
+
+.tech-info h4 {
+    color: var(--cyan);
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.tech-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.tech-info p:last-child {
+    margin-bottom: 0;
+}
+
+/* DROPDOWN ANIMATION */
+
+@keyframes techDropdown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .tech-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .tech-list {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 .idea-box {
     background: rgba(80, 217, 208, 0.07);
@@ -768,13 +882,6 @@ button {
     font-size: 12px;
 }
 
-/* =================================
-   GLOBAL READABILITY IMPROVEMENT
-================================= */
-
-body {
-    zoom: 1.08;
-}
 
 /* Improve text clarity */
 p,
@@ -785,4 +892,194 @@ textarea,
 button,
 a {
     line-height: 1.7;
+}
+
+/* SIDEBAR POSITION FIX */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 240px;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+/* Keep main content aligned with sidebar */
+
+.main-content {
+    margin-left: 240px;
+    min-width: 0;
+}
+
+/* Prevent unwanted horizontal scrolling */
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+
+/* =================================
+   FINAL SIDEBAR POSITION FIX
+================================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 240px;
+    height: 100vh;
+    height: 100dvh;
+
+    padding: 22px 16px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 1000;
+}
+
+.brand {
+    flex-shrink: 0;
+    margin-bottom: 55px;
+}
+
+.sidebar-nav {
+    flex-shrink: 0;
+}
+
+.sidebar-footer {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: auto;
+    padding: 18px 8px 5px;
+    flex-shrink: 0;
+}
+
+/* Keep sidebar and main content aligned */
+
+.main-content {
+    margin-left: 240px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Avoid horizontal overflow */
+
+html, body {
+    overflow-x: hidden;
+}
+
+/* =================================
+   READABILITY WITHOUT PAGE ZOOM
+================================= */
+
+.nav-link {
+    font-size: 14px;
+}
+
+.sidebar-footer p {
+    font-size: 14px;
+}
+
+.sidebar-footer span {
+    font-size: 14px;
+}
+
+.sidebar-footer small {
+    font-size: 12px;
+}
+
+.contact-description,
+.feedback-description,
+.contact-detail p,
+.email-card a,
+.about-card p {
+    font-size: 14px;
+}
+
+.form-group label {
+    font-size: 14px;
+}
+
+input, select, textarea {
+    font-size: 15px;
+}
+
+
+/* =================================
+   TEAM MEMBERS SECTION
+================================= */
+
+.team-members {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.team-member {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 18px 12px;
+
+    background: rgba(16, 28, 45, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition: 0.3s;
+}
+
+.team-member:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+}
+
+.member-avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+    background: rgba(80, 217, 208, 0.12);
+    border: 1px solid rgba(80, 217, 208, 0.3);
+
+    color: var(--cyan);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.team-member h4 {
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.team-member span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .team-members {
+        grid-template-columns: 1fr;
+    }
 }
