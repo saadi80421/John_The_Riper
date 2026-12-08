@@ -90,28 +90,24 @@
                       method="POST"
                       enctype="multipart/form-data">
 
-<!-- FILE UPLOAD AREA -->
-<div class="form-group">
-    <label for="file">Select TXT File(s)</label>
+                    <div class="form-group">
+                        <label>Select Your Text File</label>
 
-    <input
-        type="file"
-        id="file"
-        name="files"
-        accept=".txt,text/plain"
-        multiple
-        required
-    >
+                        <div class="upload-box">
+                            <input type="file"
+                                   name="file"
+                                   id="fileInput"
+                                   accept=".txt"
+                                   required>
 
-    <small class="input-hint">
-        You can select one file or multiple TXT files at once.
-    </small>
-
-    <div id="file-list" class="file-list">
-        No files selected
-    </div>
-</div>
-
+                            <div class="upload-content">
+                                <div class="upload-icon">⇧</div>
+                                <h3>Upload Your File</h3>
+                                <p>Choose a TXT file from your computer</p>
+                                <small id="fileName">No file selected</small>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="form-group">
                         <label for="key">Secret Encryption Key</label>
