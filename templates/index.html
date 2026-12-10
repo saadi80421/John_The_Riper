@@ -97,95 +97,93 @@
             </div>
 
 
-            <div class="cipher-card">
+                        <div class="cipher-card">
 
                 <div class="card-heading">
-
-                    <h2>File Encryption & Decryption</h2>
-
+                    <span class="eyebrow">SECURE FILE WORKSPACE</span>
+                    <h2>Encrypt your file. Keep it yours.</h2>
                     <p>
-                        Upload your file and configure your encryption settings.
+                        Upload a text document, choose your Caesar Cipher key,
+                        and select the operation you want to perform.
                     </p>
-
                 </div>
 
+                <form action="/process" method="POST" enctype="multipart/form-data">
 
-                <form action="/process"
-                      method="POST"
-                      enctype="multipart/form-data">
-
-
-                    <!-- FILE UPLOAD -->
-
+                    <!-- MODERN FILE DROP ZONE -->
                     <div class="form-group">
+                        <label for="fileInput">01 / Choose your text file</label>
 
-                        <label for="fileInput">Select TXT File</label>
+                        <div class="upload-box">
+                            <input
+                                type="file"
+                                id="fileInput"
+                                name="file"
+                                accept=".txt,text/plain"
+                                required
+                            >
 
-                        <input
-                            type="file"
-                            id="fileInput"
-                            name="file"
-                            accept=".txt"
-                            required
-                        >
-
-                        <span id="fileName">
-                            Only .txt files supported
-                        </span>
-
+                            <div class="upload-content">
+                                <div class="upload-icon">⇧</div>
+                                <h3>Drop your file here</h3>
+                                <p>or click anywhere in this area to browse your device</p>
+                                <small>SUPPORTED FORMAT: .TXT</small>
+                                <span id="fileName">No file selected yet</span>
+                            </div>
+                        </div>
                     </div>
 
-
                     <!-- SECRET KEY -->
-
                     <div class="form-group">
-
-                        <label for="key">Secret Encryption Key</label>
-
+                        <label for="key">02 / Secret encryption key</label>
                         <input
                             type="number"
                             id="key"
                             name="key"
                             min="1"
                             max="25"
-                            placeholder="Enter a key between 1 and 25"
+                            placeholder="Enter a number from 1 to 25"
                             required
                         >
-
+                        <small style="display:block; color:var(--muted); margin-top:8px;">
+                            Your key controls how far each alphabetic character shifts.
+                        </small>
                     </div>
 
+                    <!-- OPERATION -->
+                    <div class="form-group">
+                        <label>03 / Select an operation</label>
 
-                    <!-- ENCRYPTION / DECRYPTION BUTTONS -->
+                        <div class="button-group">
+                            <button
+                                type="submit"
+                                name="operation"
+                                value="encrypt"
+                                class="encrypt-btn">
+                                <span aria-hidden="true">🔒</span>
+                                Encrypt File
+                            </button>
 
-                    <div class="button-group">
-
-                        <button
-                            type="submit"
-                            name="operation"
-                            value="encrypt"
-                            class="encrypt-btn">
-
-                            🔒 Encrypt File
-
-                        </button>
-
-
-                        <button
-                            type="submit"
-                            name="operation"
-                            value="decrypt"
-                            class="decrypt-btn">
-
-                            🔓 Decrypt File
-
-                        </button>
-
+                            <button
+                                type="submit"
+                                name="operation"
+                                value="decrypt"
+                                class="decrypt-btn">
+                                <span aria-hidden="true">🔓</span>
+                                Decrypt File
+                            </button>
+                        </div>
                     </div>
 
                 </form>
 
-            </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; padding-top:20px; border-top:1px solid var(--border);">
+                    <span style="color:var(--muted); font-size:12px;">✓ TXT file support</span>
+                    <span style="color:var(--muted); font-size:12px;">✓ Caesar Cipher</span>
+                    <span style="color:var(--muted); font-size:12px;">✓ Instant file processing</span>
+                </div>
 
+            </div>
 
             <!-- SECURITY NOTE -->
 
