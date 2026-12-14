@@ -59,6 +59,9 @@
             <p>JOHN THE RIPPER</p>
             <span>Version 1.0.0</span>
             <small>Academic ICT Project</small>
+            <button type="button" class="theme-btn" id="themeBtn" aria-pressed="false">
+                Switch to Light Mode
+            </button>
         </div>
 
     </aside>
@@ -97,90 +100,84 @@
             </div>
 
 
-                        <div class="cipher-card">
+            <div class="cipher-card encryption-workspace">
 
                 <div class="card-heading">
                     <span class="eyebrow">SECURE FILE WORKSPACE</span>
-                    <h2>Encrypt your file. Keep it yours.</h2>
+                    <h2>Encryption &amp; Decryption Area</h2>
                     <p>
                         Upload a text document, choose your Caesar Cipher key,
                         and select the operation you want to perform.
                     </p>
                 </div>
 
-                <form action="/process" method="POST" enctype="multipart/form-data">
+                <div class="cipher-grid">
 
-                    <!-- MODERN FILE DROP ZONE -->
-                    <div class="form-group">
-                        <label for="fileInput">01 / Choose your text file</label>
+                    <!-- FILE INPUT & CONTROLS -->
+                    <div class="sub-card">
+                        <div>
+                            <div class="group">
+                                <label for="fileInput">1 / Upload Target File (.txt)</label>
+                                <div class="fancy-upload-box">
+                                    <input
+                                        type="file"
+                                        id="fileInput"
+                                        name="file"
+                                        accept=".txt,text/plain"
+                                        required
+                                    >
+                                    <span class="upload-hint" id="fileName">Select a plain or encrypted .txt document</span>
+                                </div>
+                            </div>
 
-                        <div class="upload-box">
-                            <input
-                                type="file"
-                                id="fileInput"
-                                name="file"
-                                accept=".txt,text/plain"
-                                required
-                            >
-
-                            <div class="upload-content">
-                                <div class="upload-icon">⇧</div>
-                                <h3>Drop your file here</h3>
-                                <p>or click anywhere in this area to browse your device</p>
-                                <small>SUPPORTED FORMAT: .TXT</small>
-                                <span id="fileName">No file selected yet</span>
+                            <div class="group">
+                                <label for="key">2 / Secret Shift Key (1 - 25)</label>
+                                <input
+                                    type="number"
+                                    id="key"
+                                    name="key"
+                                    value="3"
+                                    min="1"
+                                    max="25"
+                                    required
+                                >
                             </div>
                         </div>
-                    </div>
 
-                    <!-- SECRET KEY -->
-                    <div class="form-group">
-                        <label for="key">02 / Secret encryption key</label>
-                        <input
-                            type="number"
-                            id="key"
-                            name="key"
-                            min="1"
-                            max="25"
-                            placeholder="Enter a number from 1 to 25"
-                            required
-                        >
-                        <small style="display:block; color:var(--muted); margin-top:8px;">
-                            Your key controls how far each alphabetic character shifts.
-                        </small>
-                    </div>
-
-                    <!-- OPERATION -->
-                    <div class="form-group">
-                        <label>03 / Select an operation</label>
-
-                        <div class="button-group">
-                            <button
-                                type="submit"
-                                name="operation"
-                                value="encrypt"
-                                class="encrypt-btn">
-                                <span aria-hidden="true">🔒</span>
-                                Encrypt File
-                            </button>
-
-                            <button
-                                type="submit"
-                                name="operation"
-                                value="decrypt"
-                                class="decrypt-btn">
-                                <span aria-hidden="true">🔓</span>
-                                Decrypt File
-                            </button>
+                        <div>
+                            <label>3 / Execute Operation</label>
+                            <div class="btn-row">
+                                <button type="button" name="operation" value="encrypt" class="btn encrypt-btn">
+                                    <span aria-hidden="true">🔒</span> Encrypt File
+                                </button>
+                                <button type="button" name="operation" value="decrypt" class="btn decrypt-btn">
+                                    <span aria-hidden="true">🔓</span> Decrypt File
+                                </button>
+                            </div>
+                            <p class="cipher-status" id="cipherStatus" role="status" aria-live="polite"></p>
                         </div>
                     </div>
 
-                </form>
+                    <!-- FILE CONTENT & OUTPUT -->
+                    <div class="sub-card">
+                        <div>
+                            <div class="group">
+                                <label for="inputBox">Loaded File Content</label>
+                                <textarea id="inputBox" placeholder="Text read from selected file will display here..." readonly></textarea>
+                            </div>
 
-                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; padding-top:20px; border-top:1px solid var(--border);">
-                    <span style="color:var(--muted); font-size:12px;">✓ TXT file support</span>
-                    <span style="color:var(--muted); font-size:12px;">✓ Caesar Cipher</span>
-                    <span style="color:var(--muted); font-size:12px;">✓ Instant file processing</span>
+                            <div class="group">
+                                <label for="outputBox">Processed Cipher Output</label>
+                                <textarea id="outputBox" placeholder="Encrypted or decrypted output will display here..." readonly></textarea>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" class="btn encrypt-btn" id="downloadOutput">Download (.txt)</button>
+                            <button type="button" class="btn btn-outline" id="resetCipher">Clear / Reset</button>
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
@@ -270,6 +267,11 @@
 
                     <div>
                         <h3>Development Team</h3>
+
+  <p>
+                            BATCH 2026 CS-B
+                        </p>
+
                         <p>
                             COMSATS University Islamabad (Wah Campus)
                         </p>
@@ -329,7 +331,7 @@
                         <div class="member-avatar">01</div>
 
                         <div>
-                            <h4>Muhammad Saad Rafiq | 094</h4>
+                            <h4>Muhammad Saad Rafiq | FA26-BCS-094</h4>
 
                             <span>
                                 Project Leader | Backend Coder | Python Developer
@@ -346,7 +348,7 @@
                         <div class="member-avatar">02</div>
 
                         <div>
-                            <h4>Asma Shoaib | 072</h4>
+                            <h4>Asma Shoaib | FA26-BCS-072</h4>
 
                             <span>
                                 Frontend Developer | HTML/CSS
@@ -363,10 +365,10 @@
                         <div class="member-avatar">03</div>
 
                         <div>
-                            <h4>Shayan Ahmed | 087</h4>
+                            <h4>Shayan Ahmed | FA26-BCS-087</h4>
 
                             <span>
-                                Frontend Developer | UI/UX Designer
+                                Frontend Developer | HTML/CSS | UI/UX Designer
                             </span>
                         </div>
 
@@ -603,52 +605,6 @@
                     </p>
 
 
-                    <!-- PROJECT NAME -->
-
-                    <div class="contact-detail">
-
-                        <div class="detail-icon">⌘</div>
-
-                        <div>
-                            <h4>Project Name</h4>
-                            <p>John The Ripper</p>
-                        </div>
-
-                    </div>
-
-
-                    <!-- PROJECT PURPOSE -->
-
-                    <div class="contact-detail">
-
-                        <div class="detail-icon">✉</div>
-
-                        <div>
-                            <h4>Purpose</h4>
-                            <p>Academic ICT Project</p>
-                        </div>
-
-                    </div>
-
-
-                    <!-- DEVELOPMENT TEAM -->
-
-                    <div class="contact-detail">
-
-                        <div class="detail-icon">⌂</div>
-
-                        <div>
-                            <h4>Development Team</h4>
-
-                            <p>
-                                COMSATS University Islamabad (Wah Campus)
-                            </p>
-                        </div>
-
-                    </div>
-
-
-
                     <!-- IDEA BOX -->
 
                     <div class="idea-box">
@@ -674,7 +630,7 @@
 
                             <span>✉</span>
 
-                            ch.saadirafiq804@gmail.com | Project Ownership
+                            ch.saadirafiq804@gmail.com
 
                         </a>
 

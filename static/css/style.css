@@ -171,6 +171,25 @@ body::before {
     padding: 20px 8px 5px;
 }
 
+.theme-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--panel-light);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.theme-btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
 .sidebar-footer p {
     color: var(--muted);
     font-size: 13px;
@@ -265,6 +284,107 @@ body::before {
     background: rgba(16, 28, 45, 0.94);
     border: 1px solid var(--border);
     border-radius: 18px;
+}
+
+.cipher-card.encryption-workspace {
+    max-width: 1120px;
+}
+
+.cipher-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.sub-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(8, 19, 34, 0.72);
+}
+
+.group {
+    margin-bottom: 18px;
+}
+
+.fancy-upload-box {
+    display: block;
+    position: relative;
+    padding: 22px 16px;
+    text-align: center;
+    border: 2px dashed #344c65;
+    border-radius: 12px;
+    background: rgba(8, 19, 34, 0.8);
+    transition: 0.3s;
+}
+
+.fancy-upload-box:hover {
+    border-color: var(--cyan);
+    background: rgba(80, 217, 208, 0.05);
+}
+
+.fancy-upload-box input {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.fancy-upload-box input::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--cyan);
+    color: #071421;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.upload-hint {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.sub-card textarea {
+    height: 105px;
+    resize: vertical;
+}
+
+.btn-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.btn {
+    border-radius: 9px;
+    padding: 14px 12px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.btn-outline {
+    border: 1px solid var(--cyan) !important;
+    background: transparent;
+    color: var(--cyan);
+}
+
+.cipher-status {
+    min-height: 1.7em;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
 }
 
 .card-heading {
@@ -832,7 +952,21 @@ button {
     }
 
     .sidebar-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 12px 0 0;
+    }
+
+    .sidebar-footer p,
+    .sidebar-footer span,
+    .sidebar-footer small {
         display: none;
+    }
+
+    .sidebar-footer .theme-btn {
+        width: auto;
+        margin-top: 0;
     }
 
     .main-content {
@@ -858,6 +992,11 @@ button {
 
     .button-group {
         flex-direction: column;
+    }
+
+    .cipher-grid,
+    .btn-row {
+        grid-template-columns: 1fr;
     }
 
     .page-section {
@@ -1279,4 +1418,121 @@ body {
         font-size: 15px;
     }
 
+}
+
+/* Pink-and-white light theme */
+body.light-mode {
+    --bg: #fff8fa;
+    --sidebar: #ffffff;
+    --panel: #ffffff;
+    --panel-light: #fff0f4;
+    --border: #f0c2cf;
+    --text: #351522;
+    --muted: #805563;
+    --cyan: #be185d;
+    --blue: #db2777;
+
+    background: var(--bg);
+    color: var(--text);
+}
+
+body.light-mode::before {
+    background: linear-gradient(135deg, #fff8fa, #ffe9f0);
+}
+
+body.light-mode .sidebar,
+body.light-mode .cipher-card,
+body.light-mode .sub-card,
+body.light-mode .about-card,
+body.light-mode .tech-item,
+body.light-mode .contact-information,
+body.light-mode .feedback-card,
+body.light-mode .email-card,
+body.light-mode .team-member {
+    background: #ffffff;
+    border-color: var(--border);
+}
+
+body.light-mode .brand-icon,
+body.light-mode .feature-icon,
+body.light-mode .detail-icon,
+body.light-mode .member-avatar {
+    background: #fff0f4;
+    border-color: #f3bfd0;
+}
+
+body.light-mode .nav-link:hover,
+body.light-mode .nav-link.active {
+    background: linear-gradient(100deg, #ffe5ed, #fff1f5);
+    color: var(--text);
+}
+
+body.light-mode .status {
+    background: #fff0f4;
+    border-color: #f3bfd0;
+    color: var(--cyan);
+}
+
+body.light-mode .fancy-upload-box {
+    border-color: #e7a5b8;
+    background: #fffafd;
+}
+
+body.light-mode .fancy-upload-box:hover {
+    background: #fff0f4;
+}
+
+body.light-mode input,
+body.light-mode select,
+body.light-mode textarea,
+body.light-mode .feedback-card input,
+body.light-mode .feedback-card select,
+body.light-mode .feedback-card textarea {
+    background: #ffffff;
+    color: var(--text);
+}
+
+body.light-mode .encrypt-btn,
+body.light-mode .feedback-btn {
+    background: linear-gradient(100deg, #ec4899, #be185d);
+    color: #ffffff;
+}
+
+body.light-mode .decrypt-btn,
+body.light-mode .btn-outline {
+    background: #fff0f4;
+    border-color: #be185d !important;
+    color: #9f1239;
+}
+
+body.light-mode .about-feature h3 {
+    color: var(--text);
+}
+
+body.light-mode .tech-item[open] {
+    background: #fffafd;
+}
+
+body.light-mode .tech-item[open] summary,
+body.light-mode .tech-item summary span,
+body.light-mode .tech-item:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+body.light-mode .idea-box {
+    background: #fff0f4;
+    border-color: #f3bfd0;
+}
+
+body :is(p, label, input, select, textarea, button, a, small, li, summary) {
+    font-size: calc(1em + 1px);
+    font-weight: 600;
+}
+
+body.light-mode .fancy-upload-box input::file-selector-button {
+    background: #be185d;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
 }
