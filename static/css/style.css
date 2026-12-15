@@ -171,6 +171,12 @@ body::before {
     padding: 20px 8px 5px;
 }
 
+.sidebar-footer .status {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
 .theme-btn {
     width: 100%;
     margin-top: 16px;
@@ -228,10 +234,15 @@ body::before {
 
 .top-heading {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     margin-bottom: 35px;
     gap: 20px;
+    text-align: center;
+}
+
+.top-heading > div {
+    width: 100%;
 }
 
 .eyebrow {
@@ -372,6 +383,15 @@ body::before {
     padding: 14px 12px;
     font-size: 13px;
     font-weight: 700;
+}
+
+.btn.encrypt-btn span,
+.btn.decrypt-btn span {
+    display: inline-block;
+    margin-right: 0.35em;
+    font-size: 1.5em;
+    line-height: 1;
+    vertical-align: -0.15em;
 }
 
 .btn-outline {
@@ -953,15 +973,20 @@ button {
 
     .sidebar-footer {
         display: flex;
-        align-items: center;
-        justify-content: flex-end;
+        flex-direction: column;
+        align-items: stretch;
         padding: 12px 0 0;
     }
 
-    .sidebar-footer p,
-    .sidebar-footer span,
-    .sidebar-footer small {
+    .sidebar-footer > p,
+    .sidebar-footer > span,
+    .sidebar-footer > small {
         display: none;
+    }
+
+    .sidebar-footer .status {
+        align-self: flex-start;
+        margin-bottom: 12px;
     }
 
     .sidebar-footer .theme-btn {
@@ -975,7 +1000,7 @@ button {
     }
 
     .top-heading {
-        align-items: flex-start;
+        align-items: center;
         flex-direction: column;
     }
 
