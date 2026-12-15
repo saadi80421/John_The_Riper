@@ -11,6 +11,7 @@
 }
 
 :root {
+    /* Shared colors let the light-mode class switch the site palette in one place. */
     --bg: #080e19;
     --sidebar: #06101e;
     --panel: #101c2d;
@@ -190,6 +191,7 @@ body::before {
 .sidebar-footer .status {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     margin-bottom: 16px;
 }
 
@@ -299,7 +301,6 @@ body::before {
     height: 7px;
     border-radius: 50%;
     background: var(--cyan);
-    margin-right: 8px;
 }
 
 /* =========================================
@@ -324,6 +325,7 @@ body::before {
     display: grid;
     min-width: 0;
     overflow: hidden;
+    /* The shared perspective makes the two cards appear to roll like a cylinder. */
     perspective: 1400px;
     perspective-origin: center;
 }
@@ -1381,7 +1383,7 @@ body {
 
 }
 
-/* Pink-and-white light theme */
+/* Light mode overrides the shared palette and keeps the background image visible. */
 body.light-mode {
     --bg: #fff8fa;
     --sidebar: #ffffff;

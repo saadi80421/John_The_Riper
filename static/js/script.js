@@ -10,6 +10,7 @@ const outputBox = document.getElementById("outputBox");
 const keyInput = document.getElementById("key");
 const cipherStatus = document.getElementById("cipherStatus");
 
+// Read the selected text file in the browser so its contents can be previewed.
 if (fileInput && fileName) {
 
     fileInput.addEventListener("change", function () {
@@ -39,6 +40,7 @@ if (fileInput && fileName) {
 
 }
 
+// Use a negative shift for decryption; non-letter characters are unchanged.
 function caesarCipher(text, key, decrypt) {
     const shift = decrypt ? -key : key;
 
@@ -52,6 +54,7 @@ document.querySelectorAll(".file-workspace button[name='operation']").forEach(fu
     button.addEventListener("click", function () {
         if (!inputBox || !keyInput || !outputBox) return;
 
+        // Validate the file and key before changing the displayed output.
         const key = Number(keyInput.value);
         if (!fileInput || !fileInput.files.length) {
             if (cipherStatus) cipherStatus.textContent = "Choose a .txt file using the upload control first.";
@@ -89,6 +92,7 @@ const fileWorkspace = document.getElementById("fileWorkspace");
 const textWorkspace = document.getElementById("textWorkspace");
 if (workspaceToggle && fileWorkspace && textWorkspace) {
     workspaceToggle.addEventListener("click", function () {
+        // Keep only one workspace active while the panels roll in opposite directions.
         const showTextWorkspace = !textWorkspace.classList.contains("is-active");
 
         fileWorkspace.classList.remove("rolling-out-left", "rolling-out-right");
@@ -122,6 +126,7 @@ const textCipherStatus = document.getElementById("textCipherStatus");
 if (textInput && textKeyInput) {
     [textInput, textKeyInput].forEach(function (field) {
         field.addEventListener("input", function () {
+            // Clear stale results whenever the source text or key changes.
             if (textOutput) textOutput.value = "";
             if (textCipherStatus) textCipherStatus.textContent = "";
         });
@@ -131,6 +136,7 @@ if (textInput && textKeyInput) {
 function processTypedText(decrypt) {
     if (!textInput || !textKeyInput || !textOutput || !textCipherStatus) return;
 
+    // Validate typed input and key before running the shared Caesar cipher.
     const key = Number(textKeyInput.value);
     if (!textInput.value.trim()) {
         textOutput.value = "";
@@ -183,6 +189,7 @@ if (downloadTextOutput) {
             return;
         }
 
+        // Create a temporary browser download instead of sending text to the server.
         const blob = new Blob([textOutput.value], { type: "text/plain;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
@@ -213,6 +220,7 @@ if (downloadOutput) {
             return;
         }
 
+        // Download the processed file content using a temporary object URL.
         const blob = new Blob([outputBox.value], { type: "text/plain;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
@@ -226,6 +234,7 @@ if (downloadOutput) {
 const themeBtn = document.getElementById("themeBtn");
 if (themeBtn) {
     themeBtn.addEventListener("click", function () {
+        // Toggle the theme class and keep the button label/state in sync.
         const isLightMode = document.body.classList.toggle("light-mode");
         themeBtn.textContent = isLightMode
             ? "Switch to Dark Mode"
@@ -246,6 +255,7 @@ function updateActiveNavigation() {
 
     let currentSection = "cipher";
 
+    // Use a point just below the top of the viewport to choose the active section.
     const scrollPosition =
         window.scrollY + window.innerHeight * 0.35;
 
@@ -301,6 +311,7 @@ if (feedbackForm) {
 
     feedbackForm.addEventListener("submit", function (event) {
 
+        // Build an email draft locally; this form does not submit data to the server.
         event.preventDefault();
 
         const name = document.getElementById("visitorName").value.trim();

@@ -52,6 +52,7 @@
 
         </nav>
 
+        <!-- Status, project details, and theme control stay grouped at the sidebar bottom. -->
         <div class="sidebar-footer">
             <div class="status">
                 <span class="status-dot"></span>
@@ -96,6 +97,7 @@
             </div>
 
 
+            <!-- The cards share a grid cell so the script can roll between them. -->
             <div class="cipher-tool-slider" id="cipherToolSlider">
             <div class="cipher-card encryption-workspace workspace-panel file-workspace is-active" id="fileWorkspace" aria-hidden="false">
 
@@ -892,6 +894,7 @@
 
 <!-- JAVASCRIPT -->
 
+<!-- Load page interactions after the controls they connect to. -->
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
