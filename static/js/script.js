@@ -244,9 +244,12 @@ if (themeBtn) {
     themeBtn.addEventListener("click", function () {
         // Toggle the theme class and keep the button label/state in sync.
         const isLightMode = document.body.classList.toggle("light-mode");
-        themeBtn.textContent = isLightMode
+        const themeLabel = themeBtn.querySelector(".theme-btn-label");
+        const themeIcon = themeBtn.querySelector(".theme-btn-icon");
+        themeLabel.textContent = isLightMode
             ? "Switch to Dark Mode"
             : "Switch to Light Mode";
+        themeIcon.textContent = isLightMode ? "☾" : "☼";
         themeBtn.setAttribute("aria-pressed", String(isLightMode));
     });
 }

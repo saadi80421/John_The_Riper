@@ -191,27 +191,55 @@ body::before {
 .sidebar-footer .status {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     margin-bottom: 16px;
 }
 
 .theme-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
     width: 100%;
     margin-top: 16px;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--panel-light);
+    padding: 10px 14px;
+    border: 1px solid rgba(80, 217, 208, 0.24);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(80, 217, 208, 0.1), rgba(96, 165, 250, 0.08));
     color: var(--text);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .theme-btn:hover {
     border-color: var(--cyan);
+    background: linear-gradient(135deg, rgba(80, 217, 208, 0.17), rgba(96, 165, 250, 0.14));
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+    transform: translateY(-1px);
+}
+
+.theme-btn:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.theme-btn-icon {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    place-items: center;
+    border: 1px solid rgba(80, 217, 208, 0.24);
+    border-radius: 50%;
+    background: rgba(80, 217, 208, 0.12);
     color: var(--cyan);
+    font-size: 19px;
+    line-height: 1;
+}
+
+.theme-btn-label {
+    text-align: left;
 }
 
 .sidebar-footer p {
@@ -285,20 +313,31 @@ body::before {
 }
 
 .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto;
+
     background: rgba(80, 217, 208, 0.08);
     border: 1px solid rgba(80, 217, 208, 0.25);
     border-radius: 30px;
+
     padding: 11px 16px;
     color: var(--cyan);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 1px;
     white-space: nowrap;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
 }
 
 .status-dot {
     display: inline-block;
-    width: 7px;
-    height: 7px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: var(--cyan);
 }
@@ -1038,6 +1077,8 @@ button {
     .sidebar {
         width: 100%;
         height: auto;
+        justify-content: center;
+        display: flex;        
         position: relative;
         padding: 12px;
     }
@@ -1273,6 +1314,7 @@ body {
 /* Status indicator */
 .status {
     font-size: 13px;
+
 }
 
 /* Card headings */
@@ -1450,6 +1492,36 @@ body.light-mode .status {
     background: #fff0f4;
     border-color: #f3bfd0;
     color: var(--cyan);
+}
+
+body.light-mode .theme-btn {
+    border-color: #f0c2cf;
+    background: linear-gradient(135deg, #fff0f4, #ffe5ed);
+    color: var(--text);
+}
+
+body.light-mode .theme-btn:hover {
+    border-color: var(--cyan);
+    background: linear-gradient(135deg, #ffe5ed, #ffd6e4);
+    box-shadow: 0 6px 20px rgba(190, 24, 93, 0.12);
+}
+
+body.light-mode .theme-btn-icon {
+    border-color: #f3bfd0;
+    background: #ffe5ed;
+    color: var(--cyan);
+}
+
+body.light-mode .workspace-toggle {
+    border-color: #f0c2cf;
+    background: linear-gradient(115deg, #fff0f4, #ffe5ed, #fff0f4);
+    box-shadow: 0 0 18px rgba(190, 24, 93, 0.12);
+}
+
+body.light-mode .workspace-toggle:hover,
+body.light-mode .workspace-toggle:focus-visible {
+    border-color: var(--cyan);
+    box-shadow: 0 0 24px rgba(190, 24, 93, 0.24);
 }
 
 body.light-mode .fancy-upload-box {
