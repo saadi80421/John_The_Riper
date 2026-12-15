@@ -42,7 +42,7 @@ body::before {
             rgba(5, 12, 23, 0.89),
             rgba(5, 12, 23, 0.94)
         ),
-        url("../images/cyber-bg.jpg");
+        url("../images/background.png");
 
     background-size: cover;
     background-position: center;
@@ -1437,7 +1437,13 @@ body.light-mode {
 }
 
 body.light-mode::before {
-    background: linear-gradient(135deg, #fff8fa, #ffe9f0);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 248, 250, 0.72),
+            rgba(255, 233, 240, 0.82)
+        ),
+        url("../images/background.png");
 }
 
 body.light-mode .sidebar,
