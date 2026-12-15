@@ -301,6 +301,163 @@ body::before {
     max-width: 1120px;
 }
 
+.cipher-tool-slider {
+    display: grid;
+    min-width: 0;
+    overflow: hidden;
+    perspective: 1400px;
+    perspective-origin: center;
+}
+
+.workspace-panel {
+    grid-area: 1 / 1;
+    width: 100%;
+    transform: rotateY(-90deg) translateZ(-35px);
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transition:
+        transform 0.75s cubic-bezier(0.22, 0.75, 0.25, 1),
+        opacity 0.6s ease,
+        visibility 0s linear 0.75s;
+}
+
+.text-workspace-panel:not(.is-active) {
+    transform: rotateY(90deg) translateZ(-35px);
+}
+
+.workspace-panel.is-active {
+    z-index: 2;
+    transform: rotateY(0) translateZ(0);
+    opacity: 1;
+    visibility: visible;
+    transition:
+        transform 0.75s cubic-bezier(0.22, 0.75, 0.25, 1),
+        opacity 0.6s ease,
+        visibility 0s;
+}
+
+.workspace-panel.rolling-out-left {
+    transform: rotateY(-90deg) translateZ(-35px);
+    opacity: 0;
+}
+
+.workspace-panel.rolling-out-right {
+    transform: rotateY(90deg) translateZ(-35px);
+    opacity: 0;
+}
+
+.workspace-panel:not(.is-active) {
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        transform 0.75s cubic-bezier(0.22, 0.75, 0.25, 1),
+        opacity 0.6s ease,
+        visibility 0s linear 0.75s;
+}
+
+.workspace-toggle {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: -12px auto 30px;
+    padding: 12px 22px;
+    border: 1px solid rgba(80, 217, 208, 0.55);
+    border-radius: 999px;
+    background: linear-gradient(
+        115deg,
+        rgba(80, 217, 208, 0.18),
+        rgba(96, 165, 250, 0.2),
+        rgba(80, 217, 208, 0.18)
+    );
+    color: var(--cyan);
+    font-weight: 700;
+    box-shadow: 0 0 18px rgba(80, 217, 208, 0.16);
+    isolation: isolate;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.workspace-toggle::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.28) 48%,
+        transparent 76%
+    );
+    transform: translateX(-120%);
+    animation: workspace-toggle-shine 3.2s ease-in-out infinite;
+}
+
+.workspace-toggle:hover,
+.workspace-toggle:focus-visible {
+    border-color: var(--blue);
+    box-shadow: 0 0 24px rgba(80, 217, 208, 0.34);
+    transform: translateY(-2px);
+}
+
+.workspace-toggle:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+.workspace-toggle-arrow,
+.workspace-toggle-label {
+    position: relative;
+    z-index: 1;
+}
+
+.workspace-toggle-arrow {
+    display: inline-block;
+    font-size: 1.5em;
+    line-height: 1;
+    animation: workspace-toggle-arrow 1.5s ease-in-out infinite;
+}
+
+.workspace-toggle[aria-expanded="true"] .workspace-toggle-arrow {
+    animation-name: workspace-toggle-arrow-back;
+}
+
+@keyframes workspace-toggle-shine {
+    55%,
+    100% {
+        transform: translateX(120%);
+    }
+}
+
+@keyframes workspace-toggle-arrow {
+    50% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes workspace-toggle-arrow-back {
+    50% {
+        transform: translateX(-4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .workspace-panel,
+    .workspace-toggle {
+        transition: none;
+    }
+
+    .workspace-toggle::before,
+    .workspace-toggle-arrow {
+        animation: none;
+    }
+}
+
 .cipher-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1013,6 +1170,10 @@ button {
     .contact-information,
     .feedback-card {
         padding: 22px;
+    }
+
+    .workspace-toggle {
+        margin-top: -12px;
     }
 
     .button-group {

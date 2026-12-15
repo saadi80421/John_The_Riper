@@ -48,7 +48,7 @@ function caesarCipher(text, key, decrypt) {
     });
 }
 
-document.querySelectorAll(".cipher-card button[name='operation']").forEach(function (button) {
+document.querySelectorAll(".file-workspace button[name='operation']").forEach(function (button) {
     button.addEventListener("click", function () {
         if (!inputBox || !keyInput || !outputBox) return;
 
@@ -83,6 +83,115 @@ document.querySelectorAll(".cipher-card button[name='operation']").forEach(funct
         }
     });
 });
+
+const workspaceToggle = document.getElementById("workspaceToggle");
+const fileWorkspace = document.getElementById("fileWorkspace");
+const textWorkspace = document.getElementById("textWorkspace");
+if (workspaceToggle && fileWorkspace && textWorkspace) {
+    workspaceToggle.addEventListener("click", function () {
+        const showTextWorkspace = !textWorkspace.classList.contains("is-active");
+
+        fileWorkspace.classList.remove("rolling-out-left", "rolling-out-right");
+        textWorkspace.classList.remove("rolling-out-left", "rolling-out-right");
+
+        if (showTextWorkspace) {
+            fileWorkspace.classList.add("rolling-out-left");
+        } else {
+            textWorkspace.classList.add("rolling-out-right");
+        }
+
+        fileWorkspace.classList.toggle("is-active", !showTextWorkspace);
+        textWorkspace.classList.toggle("is-active", showTextWorkspace);
+        fileWorkspace.setAttribute("aria-hidden", String(showTextWorkspace));
+        textWorkspace.setAttribute("aria-hidden", String(!showTextWorkspace));
+        workspaceToggle.setAttribute("aria-expanded", String(showTextWorkspace));
+        workspaceToggle.querySelector(".workspace-toggle-arrow").textContent =
+            showTextWorkspace ? "←" : "→";
+        workspaceToggle.querySelector(".workspace-toggle-label").textContent =
+            showTextWorkspace
+                ? "Back to file encryption"
+                : "Switch to typed-text encryption";
+    });
+}
+
+const textInput = document.getElementById("textInput");
+const textKeyInput = document.getElementById("textKey");
+const textOutput = document.getElementById("textOutput");
+const textCipherStatus = document.getElementById("textCipherStatus");
+
+if (textInput && textKeyInput) {
+    [textInput, textKeyInput].forEach(function (field) {
+        field.addEventListener("input", function () {
+            if (textOutput) textOutput.value = "";
+            if (textCipherStatus) textCipherStatus.textContent = "";
+        });
+    });
+}
+
+function processTypedText(decrypt) {
+    if (!textInput || !textKeyInput || !textOutput || !textCipherStatus) return;
+
+    const key = Number(textKeyInput.value);
+    if (!textInput.value.trim()) {
+        textOutput.value = "";
+        textCipherStatus.textContent = "Enter text to encrypt or decrypt.";
+        return;
+    }
+    if (!Number.isInteger(key) || key < 1 || key > 25) {
+        textOutput.value = "";
+        textCipherStatus.textContent = "Enter a shift key from 1 to 25.";
+        return;
+    }
+
+    textOutput.value = caesarCipher(textInput.value, key, decrypt);
+    textCipherStatus.textContent = decrypt
+        ? "Text decrypted. Copy or download the processed output."
+        : "Text encrypted. Copy or download the processed output.";
+}
+
+const encryptText = document.getElementById("encryptText");
+if (encryptText) {
+    encryptText.addEventListener("click", function () {
+        processTypedText(false);
+    });
+}
+
+const decryptText = document.getElementById("decryptText");
+if (decryptText) {
+    decryptText.addEventListener("click", function () {
+        processTypedText(true);
+    });
+}
+
+const resetTextCipher = document.getElementById("resetTextCipher");
+if (resetTextCipher) {
+    resetTextCipher.addEventListener("click", function () {
+        if (textInput) textInput.value = "";
+        if (textKeyInput) textKeyInput.value = "3";
+        if (textOutput) textOutput.value = "";
+        if (textCipherStatus) textCipherStatus.textContent = "";
+    });
+}
+
+const downloadTextOutput = document.getElementById("downloadTextOutput");
+if (downloadTextOutput) {
+    downloadTextOutput.addEventListener("click", function () {
+        if (!textOutput || !textOutput.value) {
+            if (textCipherStatus) {
+                textCipherStatus.textContent = "Process some text before downloading.";
+            }
+            return;
+        }
+
+        const blob = new Blob([textOutput.value], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "processed_text.txt";
+        link.click();
+        URL.revokeObjectURL(url);
+    });
+}
 
 const resetCipher = document.getElementById("resetCipher");
 if (resetCipher) {
