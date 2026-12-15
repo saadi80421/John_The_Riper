@@ -964,6 +964,10 @@ button {
     background: #091321;
 }
 
+.feedback-card [aria-invalid="true"] {
+    border-color: #ff8291;
+}
+
 .feedback-card textarea {
     resize: vertical;
     min-height: 130px;
@@ -994,6 +998,13 @@ button {
     margin-top: 14px;
     color: var(--cyan);
     font-size: 12px;
+}
+
+.field-error {
+    min-height: 1.4em;
+    margin-top: 5px;
+    color: #ff8291;
+    font-size: 13px;
 }
 
 /* FOOTER */

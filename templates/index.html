@@ -50,20 +50,25 @@
                 <span>✉</span> Contact & Feedback
             </a>
 
-        </nav>
+        </nav><br><br><br><br><br><br>
 
         <!-- Status, project details, and theme control stay grouped at the sidebar bottom. -->
-        <div class="sidebar-footer">
+
+
+            <button type="button" class="theme-btn" id="themeBtn" aria-pressed="false">
+                Switch to Light Mode
+            </button>
+<br>
+        <div class="sidebar-footer"></div>
             <div class="status">
                 <span class="status-dot"></span>
                 SYSTEM ONLINE
             </div>
+        <div class="sidebar-footer">
             <p>JOHN THE RIPPER</p>
             <span>Version 1.0.0</span>
             <small>Academic ICT Project</small>
-            <button type="button" class="theme-btn" id="themeBtn" aria-pressed="false">
-                Switch to Light Mode
-            </button>
+
         </div>
 
     </aside>
@@ -175,6 +180,7 @@
                             <button type="button" class="btn encrypt-btn" id="downloadOutput">Download (.txt)</button>
                             <button type="button" class="btn btn-outline" id="resetCipher">Clear / Reset</button>
                         </div>
+                        <p class="cipher-status" id="downloadStatus" role="status" aria-live="polite"></p>
                     </div>
 
                 </div>
@@ -733,7 +739,7 @@
                     </p>
 
 
-                    <form id="feedbackForm">
+                    <form id="feedbackForm" novalidate>
 
 
                         <!-- VISITOR NAME -->
@@ -748,8 +754,10 @@
                                 type="text"
                                 id="visitorName"
                                 placeholder="Enter your name"
+                                aria-describedby="visitorNameError"
                                 required
                             >
+                            <p class="field-error" id="visitorNameError"></p>
 
                         </div>
 
@@ -767,8 +775,10 @@
                                 type="email"
                                 id="visitorEmail"
                                 placeholder="Enter your email"
+                                aria-describedby="visitorEmailError"
                                 required
                             >
+                            <p class="field-error" id="visitorEmailError"></p>
 
                         </div>
 
@@ -782,7 +792,7 @@
                                 Feedback Category
                             </label>
 
-                            <select id="feedbackCategory" required>
+                            <select id="feedbackCategory" aria-describedby="feedbackCategoryError" required>
 
                                 <option value="">
                                     Select a category
@@ -799,6 +809,7 @@
                                 <option>Other</option>
 
                             </select>
+                            <p class="field-error" id="feedbackCategoryError"></p>
 
                         </div>
 
@@ -812,7 +823,7 @@
                                 Rate Your Experience
                             </label>
 
-                            <select id="feedbackRating" required>
+                            <select id="feedbackRating" aria-describedby="feedbackRatingError" required>
 
                                 <option value="">
                                     Select your rating
@@ -829,6 +840,7 @@
                                 <option>★ - Needs Improvement</option>
 
                             </select>
+                            <p class="field-error" id="feedbackRatingError"></p>
 
                         </div>
 
@@ -846,8 +858,10 @@
                                 id="feedbackMessage"
                                 rows="5"
                                 placeholder="Write your feedback or message here..."
+                                aria-describedby="feedbackMessageError"
                                 required
                             ></textarea>
+                            <p class="field-error" id="feedbackMessageError"></p>
 
                         </div>
 
@@ -862,7 +876,7 @@
                         </button>
 
 
-                        <p id="feedbackStatus" aria-live="polite"></p>
+                        <p id="feedbackStatus" role="status" aria-live="polite"></p>
 
                     </form>
 

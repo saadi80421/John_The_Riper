@@ -9,6 +9,7 @@ const inputBox = document.getElementById("inputBox");
 const outputBox = document.getElementById("outputBox");
 const keyInput = document.getElementById("key");
 const cipherStatus = document.getElementById("cipherStatus");
+const downloadStatus = document.getElementById("downloadStatus");
 
 // Read the selected text file in the browser so its contents can be previewed.
 if (fileInput && fileName) {
@@ -23,6 +24,7 @@ if (fileInput && fileName) {
                     inputBox.value = typeof reader.result === "string" ? reader.result : "";
                     if (outputBox) outputBox.value = "";
                     if (cipherStatus) cipherStatus.textContent = "";
+                    if (downloadStatus) downloadStatus.textContent = "";
                 };
                 reader.onerror = function () {
                     if (inputBox) inputBox.value = "";
@@ -84,6 +86,7 @@ document.querySelectorAll(".file-workspace button[name='operation']").forEach(fu
                 ? "File encrypted. Download the processed output when ready."
                 : "File decrypted. Download the processed output when ready.";
         }
+        if (downloadStatus) downloadStatus.textContent = "";
     });
 });
 
@@ -209,6 +212,7 @@ if (resetCipher) {
         if (inputBox) inputBox.value = "";
         if (outputBox) outputBox.value = "";
         if (cipherStatus) cipherStatus.textContent = "";
+        if (downloadStatus) downloadStatus.textContent = "";
     });
 }
 
@@ -216,9 +220,13 @@ const downloadOutput = document.getElementById("downloadOutput");
 if (downloadOutput) {
     downloadOutput.addEventListener("click", function () {
         if (!outputBox || !outputBox.value) {
-            alert("Process a .txt file before downloading.");
+            if (downloadStatus) {
+                downloadStatus.textContent = "Please process a .txt file before downloading.";
+            }
             return;
         }
+
+        if (downloadStatus) downloadStatus.textContent = "";
 
         // Download the processed file content using a temporary object URL.
         const blob = new Blob([outputBox.value], { type: "text/plain;charset=utf-8" });
@@ -308,6 +316,16 @@ navLinks.forEach(link => {
 const feedbackForm = document.getElementById("feedbackForm");
 
 if (feedbackForm) {
+    feedbackForm.querySelectorAll("input, select, textarea").forEach(function (field) {
+        ["input", "change"].forEach(function (eventName) {
+            field.addEventListener(eventName, function () {
+                const errorMessage = document.getElementById(field.id + "Error");
+                if (errorMessage) errorMessage.textContent = "";
+                field.setAttribute("aria-invalid", "false");
+                document.getElementById("feedbackStatus").textContent = "";
+            });
+        });
+    });
 
     feedbackForm.addEventListener("submit", function (event) {
 
@@ -320,13 +338,36 @@ if (feedbackForm) {
         const rating = document.getElementById("feedbackRating").value;
         const message = document.getElementById("feedbackMessage").value.trim();
 
-        if (!name || !email || !category || !rating || !message) {
+        const errors = {
+            visitorName: name ? "" : "Please enter your name.",
+            visitorEmail: !email
+                ? "Please enter your email address."
+                : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+                    ? ""
+                    : "Please enter a valid email address.",
+            feedbackCategory: category ? "" : "Please select a feedback category.",
+            feedbackRating: rating ? "" : "Please select a rating.",
+            feedbackMessage: message ? "" : "Please enter your message."
+        };
+        let firstInvalidField = null;
 
+        Object.entries(errors).forEach(function ([fieldId, error]) {
+            const field = document.getElementById(fieldId);
+            const errorMessage = document.getElementById(fieldId + "Error");
+            if (errorMessage) errorMessage.textContent = error;
+            field.setAttribute("aria-invalid", String(Boolean(error)));
+
+            if (error && !firstInvalidField) firstInvalidField = field;
+        });
+
+        if (firstInvalidField) {
             document.getElementById("feedbackStatus").textContent =
-                "Please complete all fields.";
-
+                "Please correct the highlighted fields.";
+            firstInvalidField.focus();
             return;
         }
+
+        document.getElementById("feedbackStatus").textContent = "";
 
         const recipients = [
             "member1@example.com",
