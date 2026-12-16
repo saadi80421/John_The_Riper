@@ -1,8 +1,6 @@
 
-from flask import Flask, render_template, request, send_file
+from flask import Flask, jsonify, render_template, request
 from cipher import caesar_encrypt, caesar_decrypt
-
-import io
 
 app = Flask(__name__)
 
@@ -13,52 +11,44 @@ def home():
     return render_template("index.html")
 
 
-@app.route("/process", methods=["POST"])
-def process_file():
-    """Validate an uploaded text file, process it, and return a download."""
-    uploaded_file = request.files.get("file")
-    key = request.form.get("key")
-    operation = request.form.get("operation")
+@app.route("/process-text", methods=["POST"])
+def process_text():
+    """Process typed text with an if-else operation check and no file handling."""
+    data = request.get_json(silent=True)
 
-    # Reject missing uploads before reading the submitted file.
-    if not uploaded_file or uploaded_file.filename == "":
-        return "Please select a file!"
+    if data is None:
+        return jsonify(error="Please provide text data."), 400
 
-    # Convert the key to an integer and limit it to a Caesar alphabet shift.
-    try:
-        key = int(key)
-        if not 1 <= key <= 25:
-            return "Key must be between 1 and 25!"
-    except (ValueError, TypeError):
-        return "Please enter a valid secret key!"
+    text = data.get("text")
+    key = data.get("key")
+    operation = data.get("operation")
 
-    # The cipher operates on text, so decode the uploaded bytes as UTF-8.
-    try:
-        text = uploaded_file.read().decode("utf-8")
-    except UnicodeDecodeError:
-        return "Please upload a valid UTF-8 text file!"
+    if text is None or text.strip() == "":
+        return jsonify(error="Please enter text to process."), 400
 
-    # Apply the requested operation and label the downloaded result.
+    if isinstance(key, bool):
+        return jsonify(error="Enter a shift key from 1 to 25."), 400
+
+    if not isinstance(key, int):
+        if isinstance(key, str):
+            if key.isdigit():
+                key = int(key)
+            else:
+                return jsonify(error="Enter a shift key from 1 to 25."), 400
+        else:
+            return jsonify(error="Enter a shift key from 1 to 25."), 400
+
+    if key < 1 or key > 25:
+        return jsonify(error="Enter a shift key from 1 to 25."), 400
+
     if operation == "encrypt":
         result = caesar_encrypt(text, key)
-        filename = "encrypted_" + uploaded_file.filename
-
     elif operation == "decrypt":
         result = caesar_decrypt(text, key)
-        filename = "decrypted_" + uploaded_file.filename
-
     else:
-        return "Invalid operation!"
+        return jsonify(error="Invalid operation."), 400
 
-    # Wrap the result in memory so it can be sent without creating a disk file.
-    file_data = io.BytesIO(result.encode("utf-8"))
-
-    return send_file(
-        file_data,
-        as_attachment=True,
-        download_name=filename,
-        mimetype="text/plain"
-    )
+    return jsonify(result=result)
 
 
 if __name__ == "__main__":

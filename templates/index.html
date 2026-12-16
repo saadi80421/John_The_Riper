@@ -58,7 +58,7 @@
 
             <div class="status">
                 <span class="status-dot"></span>
-            SYSTEM ONLINE
+            <b>SYSTEM ONLINE</b>
             </div>
 <br>
 
@@ -93,12 +93,12 @@
             <div class="top-heading">
 
                 <div>
-                    <span class="eyebrow">FILE SECURITY</span>
+                    <span class="eyebrow">TEXT SECURITY</span>
 
                     <h1>Cipher Encryption/Decryption</h1>
 
                     <p>
-                        Protect your text files using the Caesar Cipher algorithm.
+                        Convert typed text using the Caesar Cipher algorithm.
                     </p>
                 </div>
 
@@ -107,42 +107,31 @@
 
             <!-- The cards share a grid cell so the script can roll between them. -->
             <div class="cipher-tool-slider" id="cipherToolSlider">
-            <div class="cipher-card encryption-workspace workspace-panel file-workspace is-active" id="fileWorkspace" aria-hidden="false">
+            <div class="cipher-card encryption-workspace workspace-panel encryption-panel is-active" id="encryptWorkspace" aria-hidden="false">
 
                 <div class="card-heading">
-                    <span class="eyebrow">SECURE FILE WORKSPACE</span>
-                    <h2>Encryption &amp; Decryption Area</h2>
+                    <span class="eyebrow">ENCRYPTION SIDE</span>
+                    <h2>Encrypt Typed Text</h2>
                     <p>
-                        Upload a text document, choose your Caesar Cipher key,
-                        and select the operation you want to perform.
+                        Enter readable text, choose a shift key, and create encrypted text.
                     </p>
                 </div>
 
                 <div class="cipher-grid">
 
-                    <!-- FILE INPUT & CONTROLS -->
+                    <!-- ENCRYPTION INPUT AND CONTROLS -->
                     <div class="sub-card">
                         <div>
                             <div class="group">
-                                <label for="fileInput">Upload Target File (.txt)</label>
-                                <div class="fancy-upload-box">
-                                    <input
-                                        type="file"
-                                        id="fileInput"
-                                        name="file"
-                                        accept=".txt,text/plain"
-                                        required
-                                    >
-                                    <span class="upload-hint" id="fileName">Select a plain or encrypted .txt document</span>
-                                </div>
+                                <label for="encryptInput">Text to Encrypt</label>
+                                <textarea id="encryptInput" placeholder="Type or paste readable text here..."></textarea>
                             </div>
 
                             <div class="group">
-                                <label for="key">Secret Shift Key (1 - 25)</label>
+                                <label for="encryptKey">Secret Shift Key (1 - 25)</label>
                                 <input
                                     type="number"
-                                    id="key"
-                                    name="key"
+                                    id="encryptKey"
                                     value="3"
                                     min="1"
                                     max="25"
@@ -152,51 +141,41 @@
                         </div>
 
                         <div>
-                            <label>Execute Operation</label>
+                            <label>Encryption Operation</label>
                             <div class="btn-row">
-                                <button type="button" name="operation" value="encrypt" class="btn encrypt-btn">
-                                    <span aria-hidden="true">🔒</span> Encrypt File
-                                </button>
-                                <button type="button" name="operation" value="decrypt" class="btn decrypt-btn">
-                                    <span aria-hidden="true">🔓</span> Decrypt File
+                                <button type="button" class="btn encrypt-btn" id="encryptText">
+                                    <span aria-hidden="true">🔒</span> Encrypt Text
                                 </button>
                             </div>
-                            <p class="cipher-status" id="cipherStatus" role="status" aria-live="polite"></p>
+                            <p class="cipher-status" id="encryptStatus" role="status" aria-live="polite"></p>
                         </div>
                     </div>
 
-                    <!-- FILE CONTENT & OUTPUT -->
+                    <!-- ENCRYPTION OUTPUT -->
                     <div class="sub-card">
                         <div>
                             <div class="group">
-                                <label for="inputBox">Loaded File Content</label>
-                                <textarea id="inputBox" placeholder="Text read from selected file will display here..." readonly></textarea>
-                            </div>
-
-                            <div class="group">
-                                <label for="outputBox">Processed Cipher Output</label>
-                                <textarea id="outputBox" placeholder="Encrypted or decrypted output will display here..." readonly></textarea>
+                                <label for="encryptOutput">Encrypted Output</label>
+                                <textarea id="encryptOutput" placeholder="Encrypted text will appear here..." readonly></textarea>
                             </div>
                         </div>
 
                         <div class="btn-row">
-                            <button type="button" class="btn encrypt-btn" id="downloadOutput">Download (.txt)</button>
-                            <button type="button" class="btn btn-outline" id="resetCipher">Clear / Reset</button>
+                            <button type="button" class="btn btn-outline" id="clearEncrypt">Clear / Reset</button>
                         </div>
-                        <p class="cipher-status" id="downloadStatus" role="status" aria-live="polite"></p>
                     </div>
 
                 </div>
 
             </div>
 
-            <div class="cipher-card encryption-workspace workspace-panel text-workspace-panel" id="textWorkspace" aria-hidden="true">
+            <div class="cipher-card encryption-workspace workspace-panel text-workspace-panel" id="decryptWorkspace" aria-hidden="true">
 
                 <div class="card-heading">
-                    <span class="eyebrow">TYPE YOUR OWN TEXT</span>
-                    <h2>Text Encryption &amp; Decryption</h2>
+                    <span class="eyebrow">DECRYPTION SIDE</span>
+                    <h2>Decrypt Typed Text</h2>
                     <p>
-                        Enter or paste text below, choose a shift key, and encrypt or decrypt it instantly.
+                        Enter encrypted text, use the same shift key, and reveal the readable text.
                     </p>
                 </div>
 
@@ -205,15 +184,15 @@
                     <div class="sub-card">
                         <div>
                             <div class="group">
-                                <label for="textInput">Text to Encrypt or Decrypt</label>
-                                <textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
+                                <label for="decryptInput">Text to Decrypt</label>
+                                <textarea id="decryptInput" placeholder="Type or paste encrypted text here..."></textarea>
                             </div>
 
                             <div class="group">
-                                <label for="textKey">Secret Shift Key (1 - 25)</label>
+                                <label for="decryptKey">Secret Shift Key (1 - 25)</label>
                                 <input
                                     type="number"
-                                    id="textKey"
+                                    id="decryptKey"
                                     value="3"
                                     min="1"
                                     max="25"
@@ -223,28 +202,24 @@
                         </div>
 
                         <div>
-                            <label>Execute Operation</label>
+                            <label>Decryption Operation</label>
                             <div class="btn-row">
-                                <button type="button" class="btn encrypt-btn" id="encryptText">
-                                    <span aria-hidden="true">🔒</span> Encrypt Text
-                                </button>
                                 <button type="button" class="btn decrypt-btn" id="decryptText">
                                     <span aria-hidden="true">🔓</span> Decrypt Text
                                 </button>
                             </div>
-                            <p class="cipher-status" id="textCipherStatus" role="status" aria-live="polite"></p>
+                            <p class="cipher-status" id="decryptStatus" role="status" aria-live="polite"></p>
                         </div>
                     </div>
 
                     <div class="sub-card">
                         <div class="group">
-                            <label for="textOutput">Processed Text</label>
-                            <textarea id="textOutput" placeholder="Your encrypted or decrypted text will appear here..." readonly></textarea>
+                            <label for="decryptOutput">Decrypted Output</label>
+                            <textarea id="decryptOutput" placeholder="Decrypted text will appear here..." readonly></textarea>
                         </div>
 
                         <div class="btn-row">
-                            <button type="button" class="btn encrypt-btn" id="downloadTextOutput">Download (.txt)</button>
-                            <button type="button" class="btn btn-outline" id="resetTextCipher">Clear / Reset</button>
+                            <button type="button" class="btn btn-outline" id="clearDecrypt">Clear / Reset</button>
                         </div>
                     </div>
 
@@ -254,9 +229,9 @@
             </div>
 
             <button type="button" class="workspace-toggle" id="workspaceToggle"
-                    aria-controls="textWorkspace" aria-expanded="false">
+                    aria-controls="decryptWorkspace" aria-expanded="false">
                 <span class="workspace-toggle-arrow" aria-hidden="true">→</span>
-                <span class="workspace-toggle-label">Switch to typed-text encryption</span>
+                <span class="workspace-toggle-label">Switch to decryption</span>
             </button>
 
         </section>
@@ -289,7 +264,7 @@
                 <h2>Project Overview</h2>
 
                 <p>
-                    John The Ripper is a basic file encryption and
+                    John The Ripper is a basic text encryption and
                     decryption web application developed as an
                     academic Information and Communication Technology
                     project. It uses the Caesar Cipher algorithm to
@@ -321,7 +296,7 @@
 
                     <div>
                         <h3>Project Purpose</h3>
-                        <p>Academic File Encryption & Decryption</p>
+                        <p>Academic Text Encryption & Decryption</p>
                     </div>
 
                 </div>
@@ -355,7 +330,7 @@
 
                 <p>
                     Our main objective is to understand fundamental
-                    cryptography concepts, file handling, encryption
+                    cryptography concepts, typed-text processing, encryption
                     algorithms and Python web development through
                     a practical application.
                 </p>
@@ -366,11 +341,10 @@
                 <h3>How It Works</h3>
 
                 <p>
-                    Users upload a TXT file, enter a secret key
-                    between 1 and 25, and select encryption or
-                    decryption. The application shifts alphabetic
-                    characters according to the key and generates
-                    a processed file for download.
+                    Users enter text, choose a secret key between 1 and 25,
+                    and select encryption or decryption. The application
+                    shifts alphabetic characters according to the key and
+                    displays the converted text immediately.
                 </p>
 
 
@@ -452,7 +426,7 @@
 
                 <p>
                     Our project uses the following technologies to build,
-                    design and operate the file encryption application.
+                    design and operate the typed-text cipher application.
                 </p>
 
 
@@ -473,15 +447,15 @@
 
                             <p>
                                 Python is used in the backend of John The Ripper
-                                to perform Caesar Cipher encryption and decryption,
-                                process uploaded files and generate output files.
+                                to perform Caesar Cipher encryption and decryption
+                                and validate typed text before displaying output.
                             </p>
 
                             <h4>Why is it used?</h4>
 
                             <p>
-                                Python provides simple syntax, built-in file handling
-                                and useful programming features that make implementing
+                                Python provides simple syntax and useful programming
+                                features that make implementing
                                 encryption algorithms easier.
                             </p>
 
@@ -505,8 +479,8 @@
 
                             <p>
                                 Flask connects the Python backend with the website.
-                                It handles webpage rendering, file upload requests
-                                and communication with the encryption functionality.
+                                It handles webpage rendering and serves the typed-text
+                                cipher application.
                             </p>
 
                             <h4>Why is it used?</h4>
@@ -537,8 +511,8 @@
 
                             <p>
                                 HTML is used to create the structure of our website,
-                                including the sidebar, navigation links, file upload
-                                form, About section and Contact section.
+                                including the sidebar, navigation links, cipher forms,
+                                About section and Contact section.
                             </p>
 
                             <h4>Why is it used?</h4>
@@ -601,8 +575,8 @@
 
                             <p>
                                 JavaScript handles frontend interactions such as
-                                displaying the selected filename, updating active
-                                sidebar navigation and preparing feedback emails.
+                                processing typed text, flipping between encryption and
+                                decryption cards, updating navigation and preparing feedback emails.
                             </p>
 
                             <h4>Why is it used?</h4>
@@ -666,7 +640,7 @@
 
                     <p class="contact-description">
                         John The Ripper is an educational cybersecurity
-                        project developed to demonstrate basic file
+                        project developed to demonstrate typed-text
                         encryption using the Caesar Cipher algorithm.
                     </p>
 
