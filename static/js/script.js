@@ -149,6 +149,12 @@ if (workspaceToggle && encryptWorkspace && decryptWorkspace) {
             showDecryptWorkspace
                 ? "Back to encryption"
                 : "Switch to decryption";
+        workspaceToggle.setAttribute(
+            "aria-label",
+            showDecryptWorkspace
+                ? "Switch to encryption"
+                : "Switch to decryption"
+        );
     });
 }
 
