@@ -1,892 +1,189 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>John The Ripper</title>
-
-    <link rel="icon" type="image/jpeg"
-          href="{{ url_for('static', filename='images/favicon.jpg') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>John The Ripper | Caesar Cipher</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.jpg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
 </head>
-
 <body>
-
-<div class="app-layout">
-
-    <!-- =================================
-         SIDEBAR
-    ================================== -->
-
-    <aside class="sidebar">
-
-        <div class="brand">
-            <div class="brand-icon">J</div>
-
-            <div>
-                <h2>JOHN <span>THE RIPPER</span></h2>
-                <small>CIPHER SECURITY</small>
-            </div>
-        </div>
-
-        <div class="nav-heading">MAIN MENU</div>
-
-        <nav class="sidebar-nav">
-
-            <a href="#cipher" class="nav-link active">
-                <span>⌘</span> Cipher Encryption / Decryption
-            </a>
-
-            <a href="#about" class="nav-link">
-                <span>ⓘ</span> About Project
-            </a>
-
-            <a href="#contact" class="nav-link">
-                <span>✉</span> Contact & Feedback
-            </a>
-        </nav><br><br><br><br>
-
-        <!-- Status, project details, and theme control stay grouped at the sidebar bottom. -->
-
-        <div class="sidebar-footer"></div>
-
-
-            <div class="status">
-                <span class="status-dot"></span>
-            <b>SYSTEM ONLINE</b>
-            </div>
-<br>
-
-            <button type="button" class="theme-btn" id="themeBtn" aria-pressed="false">
-                <span class="theme-btn-icon" aria-hidden="true">☼</span>
-                <span class="theme-btn-label">Switch to Light Mode</span>
-            </button>
-
-        <div class="sidebar-footer">
-            <p>JOHN THE RIPPER</p>
-            <span>Version 1.0.0</span>
-            <small>Academic ICT Project</small>
-
-        </div>
-
-    </aside>
-
-
-    <!-- =================================
-         MAIN CONTENT
-    ================================== -->
-
-    <main class="main-content">
-
-
-        <!-- =================================
-             CIPHER SECTION
-        ================================== -->
-
-        <section id="cipher" class="page-section">
-
-            <div class="top-heading">
-
+    <main>
+        <section id="cipher" aria-labelledby="title">
+            <header>
                 <div>
-                    <span class="eyebrow">TEXT SECURITY</span>
-
-                    <h1>Cipher Encryption/Decryption</h1>
-
-                    <p>
-                        Convert typed text using the Caesar Cipher algorithm.
+                    <p class="brand">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6Z"/>
+                            <path d="M9 8h6m-3 0v6a2 2 0 0 1-4 0"/>
+                        </svg>
+                        John The Ripper
                     </p>
+                    <h1 id="title">Caesar Cipher</h1>
+                    <p>Shift letters forward to encrypt text or backward to decrypt it.</p>
                 </div>
-
-            </div>
-
-
-            <!-- The cards share a grid cell so the script can roll between them. -->
-            <div class="cipher-tool-slider" id="cipherToolSlider">
-            <div class="cipher-card encryption-workspace workspace-panel encryption-panel is-active" id="encryptWorkspace" aria-hidden="false">
-
-                <div class="card-heading">
-                    <span class="eyebrow">ENCRYPTION SIDE</span>
-                    <h2>Encrypt Typed Text</h2>
-                    <p>
-                        Enter readable text, choose a shift key, and create encrypted text.
-                    </p>
-                </div>
-
-                <div class="cipher-grid">
-
-                    <!-- ENCRYPTION INPUT AND CONTROLS -->
-                    <div class="sub-card">
-                        <div>
-                            <div class="group">
-                                <label for="encryptInput">Text to Encrypt</label>
-                                <textarea id="encryptInput" placeholder="Type or paste readable text here..."></textarea>
-                            </div>
-
-                            <div class="group">
-                                <label for="encryptKey">Secret Shift Key (1 - 25)</label>
-                                <input
-                                    type="number"
-                                    id="encryptKey"
-                                    value="3"
-                                    min="1"
-                                    max="25"
-                                    required
-                                >
-                            </div>
-                        </div>
-
-                        <div>
-                            <label>Encryption Operation</label>
-                            <div class="btn-row">
-                                <button type="button" class="btn encrypt-btn" id="encryptText">
-                                    <span aria-hidden="true">🔒</span> Encrypt Text
-                                </button>
-                            </div>
-                            <p class="cipher-status" id="encryptStatus" role="status" aria-live="polite"></p>
-                        </div>
-                    </div>
-
-                    <!-- ENCRYPTION OUTPUT -->
-                    <div class="sub-card">
-                        <div>
-                            <div class="group">
-                                <label for="encryptOutput">Encrypted Output</label>
-                                <textarea id="encryptOutput" placeholder="Encrypted text will appear here..." readonly></textarea>
-                            </div>
-                        </div>
-
-                        <div class="btn-row">
-                            <button type="button" class="btn btn-outline" id="clearEncrypt">Clear / Reset</button>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="cipher-card encryption-workspace workspace-panel text-workspace-panel" id="decryptWorkspace" aria-hidden="true">
-
-                <div class="card-heading">
-                    <span class="eyebrow">DECRYPTION SIDE</span>
-                    <h2>Decrypt Typed Text</h2>
-                    <p>
-                        Enter encrypted text, use the same shift key, and reveal the readable text.
-                    </p>
-                </div>
-
-                <div class="cipher-grid">
-
-                    <div class="sub-card">
-                        <div>
-                            <div class="group">
-                                <label for="decryptInput">Text to Decrypt</label>
-                                <textarea id="decryptInput" placeholder="Type or paste encrypted text here..."></textarea>
-                            </div>
-
-                            <div class="group">
-                                <label for="decryptKey">Secret Shift Key (1 - 25)</label>
-                                <input
-                                    type="number"
-                                    id="decryptKey"
-                                    value="3"
-                                    min="1"
-                                    max="25"
-                                    required
-                                >
-                            </div>
-                        </div>
-
-                        <div>
-                            <label>Decryption Operation</label>
-                            <div class="btn-row">
-                                <button type="button" class="btn decrypt-btn" id="decryptText">
-                                    <span aria-hidden="true">🔓</span> Decrypt Text
-                                </button>
-                            </div>
-                            <p class="cipher-status" id="decryptStatus" role="status" aria-live="polite"></p>
-                        </div>
-                    </div>
-
-                    <div class="sub-card">
-                        <div class="group">
-                            <label for="decryptOutput">Decrypted Output</label>
-                            <textarea id="decryptOutput" placeholder="Decrypted text will appear here..." readonly></textarea>
-                        </div>
-
-                        <div class="btn-row">
-                            <button type="button" class="btn btn-outline" id="clearDecrypt">Clear / Reset</button>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-            <button type="button" class="workspace-toggle" id="workspaceToggle"
-                    aria-controls="decryptWorkspace" aria-expanded="false"
-                    aria-label="Switch to decryption">
-                <span class="workspace-toggle-arrow" aria-hidden="true">→</span>
-                <span class="workspace-toggle-label">Switch to decryption</span>
-            </button>
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================
-             ABOUT SECTION
-        ================================== -->
-
-        <section id="about" class="page-section">
-
-            <div class="top-heading">
-
-                <div>
-                    <span class="eyebrow">PROJECT INFORMATION</span>
-
-                    <h1>About Our Project</h1>
-
-                    <p>
-                        Learn about the purpose and technology behind our application.
-                    </p>
-                </div>
-
-            </div>
-
-
-            <div class="about-card">
-
-                <h2>Project Overview</h2>
-
-                <p>
-                    John The Ripper is a basic text encryption and
-                    decryption web application developed as an
-                    academic Information and Communication Technology
-                    project. It uses the Caesar Cipher algorithm to
-                    transform readable text into encrypted text
-                    using a numerical secret key.
-                </p>
-
-
-                <div class="about-divider"></div>
-
-
-                <!-- PROJECT DETAILS -->
-
-                <div class="about-feature">
-
-                    <div class="feature-icon">⌘</div>
-
-                    <div>
-                        <h3>Project Name</h3>
-                        <p>John The Ripper</p>
-                    </div>
-
-                </div>
-
-
-                <div class="about-feature">
-
-                    <div class="feature-icon">◇</div>
-
-                    <div>
-                        <h3>Project Purpose</h3>
-                        <p>Academic Text Encryption & Decryption</p>
-                    </div>
-
-                </div>
-
-
-                <div class="about-feature">
-
-                    <div class="feature-icon">⌂</div>
-
-                    <div>
-                        <h3>Development Team</h3>
-
-  <p>
-                            BATCH 2026 CS-B
-                        </p>
-
-                        <p>
-                            COMSATS University Islamabad (Wah Campus)
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="about-divider"></div>
-
-
-                <!-- PROJECT OBJECTIVE -->
-
-                <h3>Our Objective</h3>
-
-                <p>
-                    Our main objective is to understand fundamental
-                    cryptography concepts, typed-text processing, encryption
-                    algorithms and Python web development through
-                    a practical application.
-                </p>
-
-
-                <!-- HOW IT WORKS -->
-
-                <h3>How It Works</h3>
-
-                <p>
-                    Users enter text, choose a secret key between 1 and 25,
-                    and select encryption or decryption. The application
-                    shifts alphabetic characters according to the key and
-                    displays the converted text immediately.
-                </p>
-
-
-
-                <!-- =================================
-                     TEAM MEMBERS
-                ================================== -->
-
-                <h3>Our Team Members</h3>
-
-                <p>
-                    John The Ripper is developed through teamwork,
-                    collaboration and shared learning.
-                </p>
-
-
-                <div class="team-members">
-
-
-                    <!-- MEMBER 01 -->
-
-                    <div class="team-member">
-
-                        <div class="member-avatar">01</div>
-
-                        <div>
-                            <h4>Muhammad Saad Rafiq | FA26-BCS-094</h4>
-
-                            <span>
-                                Project Leader | Backend Coder | Python Developer
-                            </span>
-                        </div>
-
-                    </div>
-
-
-                    <!-- MEMBER 02 -->
-
-                    <div class="team-member">
-
-                        <div class="member-avatar">02</div>
-
-                        <div>
-                            <h4>Asma Shoaib | FA26-BCS-072</h4>
-
-                            <span>
-                                Frontend Developer | HTML/CSS
-                            </span>
-                        </div>
-
-                    </div>
-
-
-                    <!-- MEMBER 03 -->
-
-                    <div class="team-member">
-
-                        <div class="member-avatar">03</div>
-
-                        <div>
-                            <h4>Shayan Ahmed | FA26-BCS-087</h4>
-
-                            <span>
-                                Frontend Developer | HTML/CSS | UI/UX Designer
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- =================================
-                     TECHNOLOGIES USED
-                ================================== -->
-
-                <h3>Technologies Used</h3>
-
-                <p>
-                    Our project uses the following technologies to build,
-                    design and operate the typed-text cipher application.
-                </p>
-
-
-                <div class="tech-list">
-
-
-                    <!-- PYTHON -->
-
-                    <details class="tech-item">
-
-                        <summary>
-                            Python <span>＋</span>
-                        </summary>
-
-                        <div class="tech-info">
-
-                            <h4>Where is it used?</h4>
-
-                            <p>
-                                Python is used in the backend of John The Ripper
-                                to perform Caesar Cipher encryption and decryption
-                                and validate typed text before displaying output.
-                            </p>
-
-                            <h4>Why is it used?</h4>
-
-                            <p>
-                                Python provides simple syntax and useful programming
-                                features that make implementing
-                                encryption algorithms easier.
-                            </p>
-
-                        </div>
-
-                    </details>
-
-
-
-                    <!-- FLASK -->
-
-                    <details class="tech-item">
-
-                        <summary>
-                            Flask <span>＋</span>
-                        </summary>
-
-                        <div class="tech-info">
-
-                            <h4>Where is it used?</h4>
-
-                            <p>
-                                Flask connects the Python backend with the website.
-                                It handles webpage rendering and serves the typed-text
-                                cipher application.
-                            </p>
-
-                            <h4>Why is it used?</h4>
-
-                            <p>
-                                Flask is a lightweight Python web framework that
-                                makes it easier to create web applications and
-                                connect frontend pages with backend code.
-                            </p>
-
-                        </div>
-
-                    </details>
-
-
-
-                    <!-- HTML5 -->
-
-                    <details class="tech-item">
-
-                        <summary>
-                            HTML5 <span>＋</span>
-                        </summary>
-
-                        <div class="tech-info">
-
-                            <h4>Where is it used?</h4>
-
-                            <p>
-                                HTML is used to create the structure of our website,
-                                including the sidebar, navigation links, cipher forms,
-                                About section and Contact section.
-                            </p>
-
-                            <h4>Why is it used?</h4>
-
-                            <p>
-                                HTML provides the basic structure and elements
-                                required to display website content and create
-                                interactive forms.
-                            </p>
-
-                        </div>
-
-                    </details>
-
-
-
-                    <!-- CSS3 -->
-
-                    <details class="tech-item">
-
-                        <summary>
-                            CSS3 <span>＋</span>
-                        </summary>
-
-                        <div class="tech-info">
-
-                            <h4>Where is it used?</h4>
-
-                            <p>
-                                CSS is used to style the entire website, including
-                                the dark cybersecurity theme, sidebar, buttons,
-                                background image, cards and responsive layouts.
-                            </p>
-
-                            <h4>Why is it used?</h4>
-
-                            <p>
-                                CSS improves the appearance, readability and
-                                user experience of the website through colours,
-                                layouts, animations and responsive design.
-                            </p>
-
-                        </div>
-
-                    </details>
-
-
-
-                    <!-- JAVASCRIPT -->
-
-                    <details class="tech-item">
-
-                        <summary>
-                            JavaScript <span>＋</span>
-                        </summary>
-
-                        <div class="tech-info">
-
-                            <h4>Where is it used?</h4>
-
-                            <p>
-                                JavaScript handles frontend interactions such as
-                                processing typed text, flipping between encryption and
-                                decryption cards, updating navigation and preparing feedback emails.
-                            </p>
-
-                            <h4>Why is it used?</h4>
-
-                            <p>
-                                JavaScript makes the website more interactive
-                                by responding to user actions without requiring
-                                a complete page reload for every interaction.
-                            </p>
-
-                        </div>
-
-                    </details>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================
-             CONTACT SECTION
-        ================================== -->
-
-        <section id="contact" class="page-section">
-
-
-            <div class="top-heading">
-
-                <div>
-                    <span class="eyebrow">GET IN TOUCH</span>
-
-                    <h1>Contact & Feedback</h1>
-
-                    <p>
-                        Connect with our team and share your experience.
-                    </p>
-                </div>
-
-            </div>
-
-
-
-            <div class="contact-layout">
-
-
-                <!-- =================================
-                     LEFT CONTACT INFORMATION
-                ================================== -->
-
-                <div class="contact-information">
-
-                    <span class="eyebrow">
-                        CONTACT INFORMATION
-                    </span>
-
-                    <h2>Let's Connect</h2>
-
-                    <p class="contact-description">
-                        John The Ripper is an educational cybersecurity
-                        project developed to demonstrate typed-text
-                        encryption using the Caesar Cipher algorithm.
-                    </p>
-
-
-                    <!-- IDEA BOX -->
-
-                    <div class="idea-box">
-
-                        <h3>Have an idea?</h3>
-
-                        <p>
-                            We welcome suggestions, bug reports and
-                            ideas that can make our project better.
-                        </p>
-
-                    </div>
-
-
-
-                    <!-- EMAIL CONTACTS -->
-
-                    <div class="email-card">
-
-                        <h3>Contact Us</h3>
-
-                        <a href="mailto:ch.saadirafiq804@gmail.com">
-
-                            <span>✉</span>
-
-                            ch.saadirafiq804@gmail.com
-
-                        </a>
-
-
-                        <a href="mailto:shoaibasma718@gmail.com">
-
-                            <span>✉</span>
-
-                            shoaibasma718@gmail.com
-
-                        </a>
-
-
-                        <a href="mailto:yarshayanmalik5@gmail.com">
-
-                            <span>✉</span>
-
-                            yarshayanmalik5@gmail.com
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- =================================
-                     RIGHT FEEDBACK FORM
-                ================================== -->
-
-                <div class="feedback-card">
-
-                    <span class="eyebrow">
-                        SHARE YOUR EXPERIENCE
-                    </span>
-
-                    <h2>Send Us Your Feedback</h2>
-
-                    <p class="feedback-description">
-                        Complete the form below to share your experience
-                        with our project.
-                    </p>
-
-
-                    <form id="feedbackForm" novalidate>
-
-
-                        <!-- VISITOR NAME -->
-
-                        <div class="form-group">
-
-                            <label for="visitorName">
-                                Your Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="visitorName"
-                                placeholder="Enter your name"
-                                aria-describedby="visitorNameError"
-                                required
-                            >
-                            <p class="field-error" id="visitorNameError"></p>
-
-                        </div>
-
-
-
-                        <!-- VISITOR EMAIL -->
-
-                        <div class="form-group">
-
-                            <label for="visitorEmail">
-                                Email Address
-                            </label>
-
-                            <input
-                                type="email"
-                                id="visitorEmail"
-                                placeholder="Enter your email"
-                                aria-describedby="visitorEmailError"
-                                required
-                            >
-                            <p class="field-error" id="visitorEmailError"></p>
-
-                        </div>
-
-
-
-                        <!-- FEEDBACK CATEGORY -->
-
-                        <div class="form-group">
-
-                            <label for="feedbackCategory">
-                                Feedback Category
-                            </label>
-
-                            <select id="feedbackCategory" aria-describedby="feedbackCategoryError" required>
-
-                                <option value="">
-                                    Select a category
-                                </option>
-
-                                <option>General Feedback</option>
-
-                                <option>Bug Report</option>
-
-                                <option>Feature Suggestion</option>
-
-                                <option>Technical Question</option>
-
-                                <option>Other</option>
-
-                            </select>
-                            <p class="field-error" id="feedbackCategoryError"></p>
-
-                        </div>
-
-
-
-                        <!-- FEEDBACK RATING -->
-
-                        <div class="form-group">
-
-                            <label for="feedbackRating">
-                                Rate Your Experience
-                            </label>
-
-                            <select id="feedbackRating" aria-describedby="feedbackRatingError" required>
-
-                                <option value="">
-                                    Select your rating
-                                </option>
-
-                                <option>★★★★★ - Excellent</option>
-
-                                <option>★★★★ - Very Good</option>
-
-                                <option>★★★ - Good</option>
-
-                                <option>★★ - Average</option>
-
-                                <option>★ - Needs Improvement</option>
-
-                            </select>
-                            <p class="field-error" id="feedbackRatingError"></p>
-
-                        </div>
-
-
-
-                        <!-- FEEDBACK MESSAGE -->
-
-                        <div class="form-group">
-
-                            <label for="feedbackMessage">
-                                Your Message
-                            </label>
-
-                            <textarea
-                                id="feedbackMessage"
-                                rows="5"
-                                placeholder="Write your feedback or message here..."
-                                aria-describedby="feedbackMessageError"
-                                required
-                            ></textarea>
-                            <p class="field-error" id="feedbackMessageError"></p>
-
-                        </div>
-
-
-
-                        <!-- SUBMIT BUTTON -->
-
-                        <button type="submit" class="feedback-btn">
-
-                            SUBMIT FEEDBACK <span>⟶</span>
-
+                <figure aria-label="Example with a shift of 3. HELLO becomes KHOOR.">
+                    <figcaption>Example &middot; Shift +3</figcaption>
+                    <div aria-hidden="true"><span>H</span><span>E</span><span>L</span><span>L</span><span>O</span></div>
+                    <div aria-hidden="true"><span>K</span><span>H</span><span>O</span><span>O</span><span>R</span></div>
+                </figure>
+            </header>
+
+            <div class="panel">
+                <div class="toolbar">
+                    <div class="modes" role="group" aria-label="Cipher operation">
+                        <button type="button" aria-controls="encryptWorkspace" aria-pressed="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="4" y="10" width="16" height="12" rx="3"/>
+                                <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>
+                            </svg>
+                            Encrypt
                         </button>
-
-
-                        <p id="feedbackStatus" role="status" aria-live="polite"></p>
-
-                    </form>
-
+                        <button type="button" aria-controls="decryptWorkspace" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="4" y="10" width="16" height="12" rx="3"/>
+                                <path d="M7 10V7a5 5 0 0 1 10 0m-5 8v2"/>
+                            </svg>
+                            Decrypt
+                        </button>
+                    </div>
+                    <small>Text is processed in your browser.</small>
                 </div>
 
-            </div>
+                <form id="encryptWorkspace" class="cipher-form" data-mode="encrypt" novalidate>
+                    <div class="pair">
+                        <label>Plain text
+                            <textarea id="encryptInput" name="source" rows="6" placeholder="Type or paste text to encrypt…" required></textarea>
+                        </label>
+                        <label>Encrypted text
+                            <textarea id="encryptOutput" name="result" rows="6" placeholder="Encrypted text will appear here" readonly></textarea>
+                        </label>
+                    </div>
+                    <div class="actions">
+                        <label>Shift key (1–25)
+                            <input type="number" name="shift" id="encryptKey" value="3" min="1" max="25" required>
+                        </label>
+                        <button type="submit" id="encryptText">Encrypt text <span aria-hidden="true">→</span></button>
+                        <button type="reset" id="clearEncrypt">Reset</button>
+                    </div>
+                    <p id="encryptStatus" role="status"></p>
+                </form>
 
+                <form id="decryptWorkspace" class="cipher-form" data-mode="decrypt" novalidate hidden>
+                    <div class="pair">
+                        <label>Encrypted text
+                            <textarea id="decryptInput" name="source" rows="6" placeholder="Type or paste text to decrypt…" required></textarea>
+                        </label>
+                        <label>Decrypted text
+                            <textarea id="decryptOutput" name="result" rows="6" placeholder="Decrypted text will appear here" readonly></textarea>
+                        </label>
+                    </div>
+                    <div class="actions">
+                        <label>Shift key (1–25)
+                            <input type="number" name="shift" id="decryptKey" value="3" min="1" max="25" required>
+                        </label>
+                        <button type="submit" id="decryptText">Decrypt text <span aria-hidden="true">→</span></button>
+                        <button type="reset" id="clearDecrypt">Reset</button>
+                    </div>
+                    <p id="decryptStatus" role="status"></p>
+                </form>
+            </div>
         </section>
 
+        <section id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About the project</h2>
+            <div class="pair">
+                <div>
+                    <h3>Our objective</h3>
+                    <p>We built John The Ripper for our ICT course to explore how encryption works and practise building a web app with Python and Flask.</p>
+                </div>
+                <div>
+                    <h3>How it works</h3>
+                    <p>Choose a shift from 1 to 25. With a shift of 3, A becomes D and Z wraps around to C. Decrypt with the same key. Numbers, spaces and punctuation stay unchanged.</p>
+                </div>
+            </div>
 
+            <h3>Our team</h3>
+            <p>COMSATS University Islamabad (Wah Campus) &middot; Batch 2026 CS-B</p>
+            <ul class="team">
+                <li><strong>Muhammad Saad Rafiq</strong><code>FA26-BCS-094</code>Project leader and Python backend developer</li>
+                <li><strong>Asma Shoaib</strong><code>FA26-BCS-072</code>Frontend developer (HTML and CSS)</li>
+                <li><strong>Shayan Ahmed</strong><code>FA26-BCS-087</code>Frontend developer (HTML and CSS) and UI/UX designer</li>
+            </ul>
 
-        <!-- =================================
-             FOOTER
-        ================================== -->
+            <h3>Technologies used</h3>
+            <div class="technologies">
+                <details>
+                    <summary>Python</summary>
+                    <p>Python runs the server. Its simple syntax helped us learn how a web application handles requests.</p>
+                </details>
+                <details>
+                    <summary>Flask</summary>
+                    <p>Flask connects the Python app to the page. It renders the HTML template and serves the stylesheet and script.</p>
+                </details>
+                <details>
+                    <summary>HTML5</summary>
+                    <p>HTML structures the cipher forms, project details and feedback fields. Labels identify each input, and expandable sections keep this list short.</p>
+                </details>
+                <details>
+                    <summary>CSS3</summary>
+                    <p>CSS sets the dark colours and spacing. The two text boxes stack on smaller screens so the page fits a phone.</p>
+                </details>
+                <details>
+                    <summary>JavaScript</summary>
+                    <p>JavaScript shifts letters, checks the key and prepares feedback emails. It runs the cipher in your browser without reloading the page.</p>
+                </details>
+            </div>
+        </section>
 
-        <footer class="main-footer">
-
-            JOHN THE RIPPER | ICT PROJECT
-
-            <span>Built with Python & Flask</span>
-
-        </footer>
-
-
+        <section id="contact" aria-labelledby="contact-title">
+            <div>
+                <h2 id="contact-title">Contact &amp; feedback</h2>
+                <p>Have an idea or found a bug? Email a team member or use the form to prepare a message.</p>
+                <address>
+                    <a href="mailto:ch.saadirafiq804@gmail.com">ch.saadirafiq804@gmail.com</a>
+                    <a href="mailto:shoaibasma718@gmail.com">shoaibasma718@gmail.com</a>
+                    <a href="mailto:yarshayanmalik5@gmail.com">yarshayanmalik5@gmail.com</a>
+                </address>
+            </div>
+            <form id="feedbackForm" class="panel" novalidate>
+                <div class="pair">
+                    <label>Your name
+                        <input type="text" id="visitorName" autocomplete="name" required>
+                    </label>
+                    <label>Email address
+                        <input type="email" id="visitorEmail" pattern=".+@.+\..+" autocomplete="email" required>
+                    </label>
+                    <label>Feedback category
+                        <select id="feedbackCategory" required>
+                            <option value="">Select a category</option>
+                            <option>General Feedback</option>
+                            <option>Bug Report</option>
+                            <option>Feature Suggestion</option>
+                            <option>Technical Question</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <label>Rate your experience
+                        <select id="feedbackRating" required>
+                            <option value="">Select a rating</option>
+                            <option>★★★★★ - Excellent</option>
+                            <option>★★★★ - Very Good</option>
+                            <option>★★★ - Good</option>
+                            <option>★★ - Average</option>
+                            <option>★ - Needs Improvement</option>
+                        </select>
+                    </label>
+                </div>
+                <label>Your message
+                    <textarea id="feedbackMessage" rows="4" placeholder="Share your feedback…" required></textarea>
+                </label>
+                <button type="submit">Open email draft <span aria-hidden="true">→</span></button>
+                <p id="feedbackStatus" role="status"></p>
+            </form>
+        </section>
     </main>
-
-</div>
-
-
-<!-- JAVASCRIPT -->
-
-<!-- Load page interactions after the controls they connect to. -->
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
-
+    <footer>John The Ripper &middot; ICT Project <span>Built with Python &amp; Flask</span></footer>
 </body>
 </html>
